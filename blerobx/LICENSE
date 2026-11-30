@@ -1,0 +1,66 @@
+MIT License
+
+Copyright (c) 2026 Aung (Stupi9)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+What this MIT License covers
+-------------------------------------------------------------------------------
+
+The MIT License above covers everything in this repository: the BleRobx
+skill, the reference notes, the tools and scripts, the installers, the face
+pictures and the documentation.
+
+-------------------------------------------------------------------------------
+Starter project (blerobx-starter-project.zip, from GitHub Releases)
+-------------------------------------------------------------------------------
+
+The starter project (the Toy Town v12 .blend scene, its textures, the face
+pictures and the example video) is NOT covered by the MIT License above.
+These terms apply to it instead:
+
+  YOU MAY
+    - use it to make your own videos, also monetized videos;
+    - change it in any way;
+    - show it in tutorials and videos.
+
+  PLEASE DO NOT
+    - sell it, or put it in a paid pack or paid course download;
+    - re-upload the scene file as your own asset pack.
+      (Link to this repository instead.)
+
+  Credit is welcome but not required:
+    "Made with BleRobx by Aung (Stupi9) - https://github.com/Stupi9/blerobx"
+
+Parts of the starter scene come from other people under the CC0 license
+(Poly Haven models and textures, Blender "Essentials" compositor effects).
+CC0 parts stay CC0: anyone may use them for anything. The "please do not
+sell" terms above apply only to our own original work in the scene (the toy
+hero, faces, card, posters, monster eye, moon and street layout).
+See CREDITS.md for the full list.
+
+-------------------------------------------------------------------------------
+Not included, and under their own licenses
+-------------------------------------------------------------------------------
+
+  - Blender (GPL) - you install it yourself. Your renders are yours.
+  - BlenderMCP by ahujasid (MIT) - you install it yourself.
+  - ffmpeg (LGPL/GPL), Python (PSF), uv (MIT/Apache-2.0) - you install them yourself.
+  - No music, sound effects or voice files are included.
