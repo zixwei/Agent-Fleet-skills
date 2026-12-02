@@ -4,7 +4,7 @@
 
 ## Student-facing Output
 
-Use the canonical vocabulary from [language policy](../../../docs/language-policy.md): Current stage / What this tests / Standard answer steps / Common pitfalls / 3-minute mnemonic / Your turn / Recorded to the mistake archive / Must-memorize / Worked example / Worked solution / Takeaway / Mistake replay / Confusion restate / Prep workspace initialized.
+Use the canonical vocabulary from [language policy](../../docs/language-policy.md): Current stage / What this tests / Standard answer steps / Common pitfalls / 3-minute mnemonic / Your turn / Recorded to the mistake archive / Must-memorize / Worked example / Worked solution / Takeaway / Mistake replay / Confusion restate / Prep workspace initialized.
 
 - 🟢 From your materials
 - 🟡 AI-supplemented — may differ from what your teacher taught

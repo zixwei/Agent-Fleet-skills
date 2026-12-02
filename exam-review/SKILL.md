@@ -45,7 +45,7 @@ Use at final review or when the student explicitly asks to replay mistakes/find 
 
 - `中文` → [`../../locales/zh/skills/exam-review.md`](../../locales/zh/skills/exam-review.md)
 - `English` → [`../../locales/en/skills/exam-review.md`](../../locales/en/skills/exam-review.md)
-- `双语` → compose both blockwise, zh then `> EN:`, under [`docs/language-policy.md`](../../docs/language-policy.md)
+- `双语` → compose both blockwise, zh then `> EN:`, under [`docs/language-policy.md`](../docs/language-policy.md)
 
 Display aliases are normalized to `zh`, `en`, or `bilingual`.
 

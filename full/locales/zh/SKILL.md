@@ -1,6 +1,6 @@
 # 极速备考教练——中文兼容入口
 
-本文件是简体中文兼容入口，不是第二份流程手册。行为唯一事实源是 [`skills/exam-cram/SKILL.md`](../../skills/exam-cram/SKILL.md) 与当前子技能；文案派发见 [`docs/language-policy.md`](../../docs/language-policy.md)。
+本文件是简体中文兼容入口，不是第二份流程手册。行为唯一事实源是 [`skills/exam-cram/SKILL.md`](../../skills/exam-cram/SKILL.md) 与当前子技能；文案派发见 [`docs/language-policy.md`](../../../docs/language-policy.md)。
 
 ## 装载
 

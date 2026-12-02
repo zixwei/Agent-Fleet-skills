@@ -40,7 +40,7 @@ Use after teaching when a checkpoint is needed, or when the student asks for dri
 
    Before replying, pipe full verdict, gap, explanation, and source line to `python "${CLAUDE_SKILL_DIR}/scripts/notebook.py" --workspace <ws> add-entry --chapter <ch> --type feedback --id <qid> --title <gist>`. Same chapter/id replaces in place. Wrong/skipped feedback also passes `--mistake` to mirror `mistakes/chNN.md`; that supplements, never replaces, the state row. Then send a short digest and language-pack link. If notebook writing fails, say so and give the full feedback in chat; file-less clients use chat/text breakpoints.
 
-6. **End every graded item with one source line:** `题目来源：<file/page/source_type>｜答案来源：<material/AI>｜<label>` or `Question source: <...> | Answer source: <...> | <label>`. Missing metadata says 「来源未知」 / `Source unknown` (or `Source page unknown`), never an invented filename/page. The label is one complete canonical sentence from [`docs/language-policy.md`](../../docs/language-policy.md): 🟢 来自资料; 🟡 AI补充，可能与你老师讲的不完全一致; or ⚠️ AI生成答案，非老师/教材提供, with its English counterpart. When no material answer exists, both the `解析/参考答案` title and source line carry the full ⚠️ sentence; without a stored answer, do not force a verdict.
+6. **End every graded item with one source line:** `题目来源：<file/page/source_type>｜答案来源：<material/AI>｜<label>` or `Question source: <...> | Answer source: <...> | <label>`. Missing metadata says 「来源未知」 / `Source unknown` (or `Source page unknown`), never an invented filename/page. The label is one complete canonical sentence from [`docs/language-policy.md`](../docs/language-policy.md): 🟢 来自资料; 🟡 AI补充，可能与你老师讲的不完全一致; or ⚠️ AI生成答案，非老师/教材提供, with its English counterpart. When no material answer exists, both the `解析/参考答案` title and source line carry the full ⚠️ sentence; without a stored answer, do not force a verdict.
 
 ## Output Contract
 
@@ -55,7 +55,7 @@ Load before student-visible output:
 
 - `中文` → [`../../locales/zh/skills/exam-quiz.md`](../../locales/zh/skills/exam-quiz.md)
 - `English` → [`../../locales/en/skills/exam-quiz.md`](../../locales/en/skills/exam-quiz.md)
-- `双语` → compose both blockwise, zh then `> EN:`, under [`docs/language-policy.md`](../../docs/language-policy.md)
+- `双语` → compose both blockwise, zh then `> EN:`, under [`docs/language-policy.md`](../docs/language-policy.md)
 
 Display aliases are normalized to `zh`, `en`, or `bilingual`; unset language follows the merged first ask.
 

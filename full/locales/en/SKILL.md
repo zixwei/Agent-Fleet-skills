@@ -1,6 +1,6 @@
 # Universal Exam Cram Coach — English Compatibility Entry
 
-This is a compact compatibility entry, not a second workflow manual. The behavioral source of truth is [`skills/exam-cram/SKILL.md`](../../skills/exam-cram/SKILL.md) plus the selected control-layer subskill; wording dispatch is defined by [`docs/language-policy.md`](../../docs/language-policy.md).
+This is a compact compatibility entry, not a second workflow manual. The behavioral source of truth is [`skills/exam-cram/SKILL.md`](../../skills/exam-cram/SKILL.md) plus the selected control-layer subskill; wording dispatch is defined by [`docs/language-policy.md`](../../../docs/language-policy.md).
 
 ## Dispatch
 
