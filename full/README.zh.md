@@ -309,7 +309,7 @@ python scripts/validate_workspace.py path/to/workspace
 python scripts/build_dist.py
 ```
 
-架构和边界见[技能架构](docs/skill-architecture.md)、[平台兼容说明](docs/agent-portability.zh.md)、[PDF 能力适配](docs/pdf-capability-adapters.md)和[语言规则](docs/language-policy.zh.md)。历史版本只记录在 [`CHANGELOG.md`](CHANGELOG.md)。
+架构和边界见[技能架构](docs/skill-architecture.md)、[平台兼容说明](docs/agent-portability.zh.md)、[PDF 能力适配](docs/pdf-capability-adapters.md)和[语言规则](../docs/language-policy.zh.md)。历史版本只记录在 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ## 参与贡献
 

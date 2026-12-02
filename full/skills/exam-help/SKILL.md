@@ -82,7 +82,7 @@ Output exactly one help card and mutate nothing. Student prose is English by def
 
 - `中文` → [`../../locales/zh/skills/exam-help.md`](../../locales/zh/skills/exam-help.md)
 - `English` → [`../../locales/en/skills/exam-help.md`](../../locales/en/skills/exam-help.md)
-- `双语` → compose both blockwise, zh then `> EN:`, under [`docs/language-policy.md`](../../docs/language-policy.md)
+- `双语` → compose both blockwise, zh then `> EN:`, under [`docs/language-policy.md`](../../../docs/language-policy.md)
 
 Display aliases are normalized to `zh`, `en`, or `bilingual`.
 

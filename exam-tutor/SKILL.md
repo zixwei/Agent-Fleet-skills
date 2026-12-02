@@ -108,7 +108,7 @@ Use when `exam-cram` routes the current phase to teaching, or the student asks t
    - **⑥ 为什么这个答案成立**: use the current item as the only course-item context and explain the supplied answer for a zero-prerequisite student—connect the ask to each quantity/concept, define every symbol/rule, show substitutions/reasoning, cover every subquestion, and state what the result means. If the prompt/answer is insufficient or inconsistent, say so instead of inventing facts. Do not add a generic answer-self-check panel.
    - **⑦ 知识点溯源**: chapter, wiki path, and clickable original location from source fields. Unknown location must say 「来源页未知」; never invent it. Humanities may append one 「可能考点：…」 line.
 
-   Immediately after ⑦, end with one source line in the active language: `题目来源：<文件/页/source_type>｜答案来源：<材料位置/老师·教材提供/AI 推导（无教材答案）>｜<canonical label>` or `Question source: <file/page/source_type> | Answer source: <...> | <label>`. Missing metadata says 「来源未知」 / `Source unknown`. The label is exactly one canonical sentence from [`docs/language-policy.md`](../../docs/language-policy.md): 🟢 来自资料; 🟡 AI补充，可能与你老师讲的不完全一致; or ⚠️ AI生成答案，非老师/教材提供 (and its English counterpart). With no material answer, both ⑤ and this line carry the full ⚠️ sentence.
+   Immediately after ⑦, end with one source line in the active language: `题目来源：<文件/页/source_type>｜答案来源：<材料位置/老师·教材提供/AI 推导（无教材答案）>｜<canonical label>` or `Question source: <file/page/source_type> | Answer source: <...> | <label>`. Missing metadata says 「来源未知」 / `Source unknown`. The label is exactly one canonical sentence from [`docs/language-policy.md`](../docs/language-policy.md): 🟢 来自资料; 🟡 AI补充，可能与你老师讲的不完全一致; or ⚠️ AI生成答案，非老师/教材提供 (and its English counterpart). With no material answer, both ⑤ and this line carry the full ⚠️ sentence.
 
    The seven blocks plus source line are the complete default. 易错点 / 3分钟速记 / 现在轮到你 appear only when requested or stored in `讲解模板`; legacy `【考点拆解】` and `【标准答题模板/步骤】` are already covered by ② and ④⑤ and must not be duplicated.
 
@@ -169,7 +169,7 @@ Load before student-visible output:
 
 - `中文` → [`../../locales/zh/skills/exam-tutor.md`](../../locales/zh/skills/exam-tutor.md)
 - `English` → [`../../locales/en/skills/exam-tutor.md`](../../locales/en/skills/exam-tutor.md)
-- `双语` → compose both blockwise, zh then `> EN:`, under [`docs/language-policy.md`](../../docs/language-policy.md)
+- `双语` → compose both blockwise, zh then `> EN:`, under [`docs/language-policy.md`](../docs/language-policy.md)
 
 Display aliases are normalized to `zh`, `en`, or `bilingual`; unset language defaults to English unless the opening is Chinese.
 

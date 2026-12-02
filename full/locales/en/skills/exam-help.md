@@ -31,4 +31,4 @@ Types: `choice`, `subjective`, `diagram`, `fill_blank`, `true_false`, `code`.
 - 🟡 AI-supplemented — may differ from what your teacher taught
 - ⚠️ AI-generated answer — not from your teacher or textbook
 
-Never invent a checkpoint or disguise AI content as course evidence. See [language policy](../../../docs/language-policy.md).
+Never invent a checkpoint or disguise AI content as course evidence. See [language policy](../../../../docs/language-policy.md).

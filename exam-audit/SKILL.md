@@ -57,9 +57,9 @@ Student-facing output defaults to English (Simplified Chinese if the student ope
 
 ## Language packs
 This skill produces no student-facing template; its report is agent-composed in the student's language. There are no `locales/zh/skills/exam-audit.md` or `locales/en/skills/exam-audit.md` pack files — compose the issue report directly in the language given by `study_state.json.language`:
-- `中文` → Simplified Chinese, using the zh canonical wording in [`../../docs/language-policy.md`](../../docs/language-policy.md)
-- `English` → English, using the EN canonical vocabulary in [`../../docs/language-policy.md`](../../docs/language-policy.md)
-- `双语` → compose zh-first with a `> EN:` mirror line per block (rules in [`../../docs/language-policy.md`](../../docs/language-policy.md))
+- `中文` → Simplified Chinese, using the zh canonical wording in [`../../docs/language-policy.md`](../docs/language-policy.md)
+- `English` → English, using the EN canonical vocabulary in [`../../docs/language-policy.md`](../docs/language-policy.md)
+- `双语` → compose zh-first with a `> EN:` mirror line per block (rules in [`../../docs/language-policy.md`](../docs/language-policy.md))
 Display aliases such as `中文`, `English`, and `双语` are normalized by `update_progress.py`; route persisted state on `zh`, `en`, or `bilingual`. Unset language → the merged first-ask decides it; default English unless the student opened in Chinese.
 
 ## Boundaries

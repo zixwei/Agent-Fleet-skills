@@ -295,7 +295,7 @@ python scripts/validate_workspace.py path/to/workspace
 python scripts/build_dist.py
 ```
 
-See [skill architecture](docs/skill-architecture.en.md), [agent portability](docs/agent-portability.md), [PDF capability adapters](docs/pdf-capability-adapters.en.md), and [language policy](docs/language-policy.md). Release history belongs in the [English changelog](CHANGELOG.en.md).
+See [skill architecture](docs/skill-architecture.en.md), [agent portability](docs/agent-portability.md), [PDF capability adapters](docs/pdf-capability-adapters.en.md), and [language policy](../docs/language-policy.md). Release history belongs in the [English changelog](CHANGELOG.en.md).
 
 <details>
 <summary>Maintainer-only behavior-smoke scenario registry</summary>

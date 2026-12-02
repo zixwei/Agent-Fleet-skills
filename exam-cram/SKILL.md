@@ -277,7 +277,7 @@ Load the selected pack before student-visible output:
 
 - `中文` → [`../../locales/zh/skills/exam-cram.md`](../../locales/zh/skills/exam-cram.md)
 - `English` → [`../../locales/en/skills/exam-cram.md`](../../locales/en/skills/exam-cram.md)
-- `双语` → compose both blockwise, zh then `> EN:`, under [`docs/language-policy.md`](../../docs/language-policy.md)
+- `双语` → compose both blockwise, zh then `> EN:`, under [`docs/language-policy.md`](../docs/language-policy.md)
 
 Display aliases are normalized to `zh|en|bilingual`; unset language is decided by the combined first ask.
 
