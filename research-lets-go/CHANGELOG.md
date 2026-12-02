@@ -1,0 +1,112 @@
+# Changelog
+
+All notable changes to **Research, Let's Go! (科研-现在就出发)** will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [1.5.1] - 2026-12-02
+
+### Added
+- **First-Class DeepSeek Harness (`dsh`) & Domestic Reasoning Model Adapter (`adapters/deepseek-harness/`, `references/deepseek-domestic-tuning.md`)**:
+  - Added `--target deepseek-harness` (aliases `dsh`, `deepseek`, and included in `--target all`) in `scripts/install.sh` to symlink skills directly into `~/.dsh/skills/` and `<project>/.dsh/skills/`;
+  - Added official-schema Cordis profile patch example (`adapters/deepseek-harness/cordis.patch.example.yml`) mounting `@deepseek-ai/dsh-skill-filesystem`, `@deepseek-ai/dsh-subagent`, `@deepseek-ai/dsh-subagent-spawn-in-process`, `@deepseek-ai/dsh-tool-subagent` (`toolName: subagent`, `enableRunInBackground: true`), and `@deepseek-ai/dsh-tool-subagent-control`;
+  - Integrated `dsh` native `subagent` tool delegation (`description`, `prompt`, `run_in_background: true`) into `SKILL.md` and `references/subagent-orchestration.md`;
+  - Added `references/deepseek-domestic-tuning.md` and SSOT-verified `adapters/deepseek-harness/DEEPSEEK_SYSTEM_PROMPT.md` (via `build_chatgpt_pack.py`) calibrating DeepSeek-V3/V4/R1, Kimi, Qwen, and GLM against `<think>` CoT body shrinkage, Chinese grant-proposal clichés, and long JSON tool-call escaping truncation (via single-quoted Heredoc writes).
+
+## [1.5.0] - 2026-12-02
+
+### Added
+- **Candidate Auto-Clearance & Canonical Reading Lifecycle (`scripts/save_to_obsidian.py`)**:
+  - `update_domain_moc` now automatically removes matching pending rows (matched by DOI, arXiv ID, or normalized title) from `Domains/<Domain>.md`'s candidate queue upon saving a read paper (`cleared_candidates`), renumbering remaining `#1..#n` entries cleanly;
+  - Standardized paper lifecycle `status` (`skimmed` default on `_Brief` -> auto-upgraded to `deep-read` upon saving full/partial `_Notes` and synced across sibling files & Domain MOC, with sticky `cited` / `dropped` states and `--status` CLI override).
+- **Source-PDF / Zotero Linkage & Vault-Wide `export-bib` (`scripts/save_to_obsidian.py`)**:
+  - Added optional `pdf_file` & `zotero_uri` YAML fields (`--pdf-file`, `--zotero-uri` on `save-doc` / `save-bundle`, surfaced in `Paper_Dashboard.base`);
+  - Added `export-bib` subcommand (`--domain`, `--priority`, `--status`, `--stems`, `--out references.bib`) to extract, deduplicate by paper identity, and auto-disambiguate colliding BibTeX citekeys across the vault.
+- **Cross-Vault Paper Filtering (`query-papers`)**: Added `save_to_obsidian.py query-papers` supporting `--priority`, `--missing-role` (e.g. `--priority A --missing-role notes` to schedule deep-reading queues), `--has-role`, `--status`, `--domain`, `--input-scope`, and `--keyword`.
+- **One-Command Vault Binding (`--save-config`) & 3-Step Cold-Start Onboarding (`scripts/init_obsidian_vault.py`, `SKILL.md`, `references/daily-log-and-vault.md`)**:
+  - Added `--save-config` to `init_obsidian_vault.py` to initialize the vault and write git-ignored `obsidian.config.local.json` in a single command;
+  - Added progressive 3-step cold-start onboarding (Memory Card -> First `_Brief` -> 3 focused next choices) when `Research_Memory.md` is inactive or on first contact.
+- **5-Minute Group-Meeting Slide Skeleton in `_AdvisorQA.md` (`references/advisor-qa-playbook.md`, `references/obsidian-format.md`)**: Added a compact 4-slide presentation outline (`Background & Pain Point -> Mechanism & Assumptions -> Key Results & Attribution -> Limitations & Takeaway`) at the top of `_AdvisorQA.md`.
+
+## [1.4.0] - 2026-12-02
+
+### Added
+- **Zero-to-One Baseline De-escalation, Foundational Data Hunting & L0 Simulation Specs (`references/baseline-deconstruction.md`)**:
+  - Added dedicated workflow (`🦊 老狐狸` + `🦸 superhero` + `👨‍🍳 掌勺大厨`) for new topics where a frontier SOTA paper is rejected by an advisor as *"too complex—start with the most foundational data and bottom-layer simulation"*;
+  - Explicit **Foundational Data Paradigm Taxonomy (`Type-A / Type-B / Type-C`)** preventing students in physics/control/robotics (`Type-B`) from chasing non-existent `.csv` datasets while guiding ML/signal researchers to canonical public toy datasets (`Type-A`) or analytical synthetic ground-truth generators (`Type-C`);
+  - Added `baseline-hunt` subcommand in `scripts/search_papers.py` (tracing up to 100 backward references sorted by citations, querying OpenAlex `type:dataset` & benchmark/testbed works, extracting verified public dataset/code URL hints, and diagnosing `Type-A/B/C` data paradigms);
+  - Extended `save_to_obsidian.py save-idea --kind baseline-spec` (`--data-paradigm`), `validate --role baseline-spec`, pre-write `baseline-spec` slot-contract validation, `Baseline_Spec_Template.md` in `99_Templates/`, and `L0 Baseline Specs` 4th view in `00_Dashboard/Ideas_Dashboard.base`.
+- **Adaptive Native Parallel Subagent Orchestration (`references/subagent-orchestration.md`, `agents/openai.yaml`, `adapters/claude-code/agents/`)**:
+  - Upgraded heavy workflows (Stage 1 literature scouting, zero-to-one baseline deconstruction, Stage 2B/2C deep reading with context-isolated blind peer review, and Stage 4 cross-paper gap synthesis) to spawn **2–3 real concurrent read-only subagents** across OpenAI Codex (`spawn_agent`), Claude Code (`Task` + `rlg-*` subagents auto-linked via `install.sh`), and Antigravity (`invoke_subagent`);
+  - Preserved fast `0-subagent` single-thread execution for lightweight requests (single-point Q&A, `_Brief.md`, 1-question sparring, daily logs) to save tokens, enforced a **Single-Writer Coordinator** rule for Obsidian writes, and added official OpenAI Codex `agents/openai.yaml` metadata.
+
+### Fixed
+- **Full-Bibliography Backward Citation Sorting (`scripts/search_papers.py`)**: `snowball --direction backward` now batch-queries up to 100 `referenced_works` in chunks of 50 sorted by `cited_by_count:desc` before applying `--per-seed`, ensuring classic foundational roots near the end of a paper's reference list are never truncated prematurely.
+
+## [1.3.0] - 2026-12-01
+
+### Added
+- **Cross-Disciplinary Terminology Bridge & Obsidian Hover-Dictionary (`references/cross-disciplinary-bridge.md`)**:
+  - Added `prior_background` & `target_field` support in `00_Dashboard/Research_Memory.md` and `save_to_obsidian.py memory` to automatically activate source-to-target domain analogies when students switch fields between undergrad and grad school;
+  - 3-part jargon breaker (`🐰 纯良小白兔` bottleneck spotting + `🦊 小狐狸` 5-second black-box I/O & prior-major structural analogy with explicit breakdown boundaries + `🐋 鲸鱼` cross-disciplinary *False Friends* alerts), plus a 20-minute minimal prerequisite block in `_Brief.md` and inline nonce-symbol tables in `_Notes.md`;
+  - Upgraded `save_to_obsidian.py save-concept` (`--slug`, `--aliases`, `--prior-background`, idempotent `seen_in` frontmatter updates, human-note preservation) + `Concept_Card_Template.md` + `Concept Hover-Dictionary` 4th view in `Paper_Dashboard.base` + alias-aware & table-escaped (`\|`) `vault-status` wikilink resolution.
+
+### Changed
+- **Scholarly Prose & Cross-Model Consistency Gate (`references/humanizer-style.md`, `references/reading-workflow.md`, `scripts/save_to_obsidian.py`)**:
+  - Elevated the default writing style across all research notes, concept cards, advisor Q&A, and workspace guides to calm, restrained, formal academic prose;
+  - Added URIAL-style contrastive calibration pairs & golden few-shot exemplars to anchor sentence density across Claude, GPT/Codex, Gemini, and open-weights models;
+  - Added a deterministic pre-write **Style & Slot-Contract Linter** in `save_to_obsidian.py` (blocking AI marketing clichés, casual slang, decorative heading emojis, and shrunken/incomplete outputs with accurate `style/structure` error reasons, dedicated `partial` input-scope thresholds, `CRITICAL|MAJOR|MINOR` review support, and exemptions for blockquotes `>`, quoted original titles/excerpts, and `<!-- USER-NOTES-START -->` human scratchpads; override via `--no-style-lint`).
+- **Streamlined Domain-First Architecture (Removed College Classification)**: Removed the `references/disciplines/` college-classification module and `school` dashboard/template fields, organizing all literature cleanly by Domain MOCs and reducing the ChatGPT Knowledge bundle from `19/20` to `10/20` files.
+- **Expanded `SKILL.md` Routing & Trigger Keywords**: Added lightweight Single-Point Q&A routing (direct grounded answers without full templates or forced disk writes) and enriched frontmatter trigger keywords for Research Memory, daily logs, weekly reviews, and cross-disciplinary terminology bridging.
+- **Refined Homepage Positioning (`README.md`, `README_EN.md`)**: Highlighted the **AI Paper Reading × Obsidian Vault Co-Management Methodology**, expanded the real-world research motivation behind uniting analytical reading with local `.md` vault governance, and streamlined the naming origin note.
+
+### Fixed
+- **Bundle Cross-Paper Identity Check & OpenAlex `10.48550/arXiv.*` Normalization (`scripts/save_to_obsidian.py`)**: `save-bundle` now verifies pairwise `identities_match` across `_Brief`, `_Notes`, and `_AdvisorQA` before writing any file, and `normalize_arxiv` / `identities_match` recognize OpenAlex's `10.48550/arXiv.xxxx.xxxxx` DOI format as equivalent to `arXiv:xxxx.xxxxx`.
+
+## [1.2.0] - 2026-12-01
+
+### Added
+- **End-to-End Early-Stage Research Crew + Obsidian Daily Steward**: Connected **Stage 1 Four-Step Literature Discovery → Stage 2 On-Demand Brief/Deep Notes → Stage 3 Advisor Q&A Sparring → Stage 4 Cross-Paper Gap Synthesis & MVP Proposals**, paired with effortless daily research logging and weekly vault reviews.
+- **4-Step Scholarly Discovery, Probing & Snowballing Engine (`scripts/search_papers.py`, `references/literature-search.md`)**:
+  - Pure Python stdlib CLI across **OpenAlex, arXiv, Crossref, and Semantic Scholar (`s2`)**;
+  - `probe` anchors fuzzy topics to canonical English academic keywords, OpenAlex topics, venues & seed papers while stripping partition meta-words (`顶刊`/`Q1`/`中科院一区`);
+  - `search --blocks` compiles native per-engine Boolean concept blocks (fixing arXiv's default OR-trap) and distinguishes **Mode 1A (Topic Onboarding)** from **Mode 1B (Prior-Art & Threat Check)**;
+  - `snowball` chases 1-hop backward references & forward citations with multi-seed overlap ranking (`seed_overlap`);
+  - `export-queries` outputs paste-ready Boolean search strings for **Web of Science, Scopus, IEEE Xplore, and CNKI (中国知网专业检索)**.
+- **Obsidian "Q1-Bound" Research Hub & Daily Steward (`references/daily-log-and-vault.md`, `scripts/init_obsidian_vault.py`, `scripts/save_to_obsidian.py`)**:
+  - Enriched `00_Dashboard/Welcome_Home.md` onboarding cockpit plus dedicated per-library `README_*` guides (`01_AI_Papers/`, `02_My_Ideas/`, `03_Daily_Logs/`, `99_Templates/`) explaining folder roles, workflows, dashboards, and templates;
+  - `00_Dashboard/Research_Memory.md` + `memory` subcommand (`show`/`update`) for persistent research focus, hardware constraints, and ruled-out dead ends (automatically triggering conditional A/B/C ratings);
+  - `03_Daily_Logs/YYYY-MM-DD 主题.md` + `WorkLog_Dashboard.base` + `save-daily` subcommand for session-to-log archival answering 3 core questions with strict status/evidence verbs;
+  - Two-tier `02_My_Ideas/` evolution from zero-friction `Inbox` thoughts to `Sparks` with prior-art tables and `E0` order-of-magnitude checks;
+  - `vault-status` (read-only 7-day inventory, >14d stale seed reminder, and broken-wikilink / YAML lint) + `save-weekly` (`03_Daily_Logs/YYYY-Wxx 周复盘与周报草稿.md`, saved to vault with mandatory chat summary announcement).
+- **Domain MOC Candidate Queue & Domain Inventory (`save-candidates`, `list-domain`)**: Appends verified candidates into `01_AI_Papers/Domains/<Domain>.md` with fail-fast anti-hallucination gates and inventories read papers for Stage 4 synthesis (`references/cross-paper-ideation.md`).
+- **ChatGPT Pack Capacity Guard (`scripts/build_chatgpt_pack.py`)**: Enforces both the 8,000-character instruction limit and the 20-file Custom GPT knowledge limit (18 knowledge files synced verbatim from `SKILL.md` SSOT).
+- **Offline CI Regression Coverage (`.github/workflows/ci.yml`)**: Full deterministic offline test suite covering `search_papers.py` (query compiler, 3-tier dedup, corroboration filter, WOS/CNKI export) and `save_to_obsidian.py` (`save-candidates`, `list-domain`, `memory`, `save-daily`, `save-weekly`, `vault-status` broken-link lint).
+
+## [1.1.0] - 2026-11-30
+
+### Fixed
+- **Obsidian Same-Stem Collision & Human-Notes Isolation (`scripts/save_to_obsidian.py`)**: Papers are now uniquely identified by normalized `doi`, `arxiv_id` (version-agnostic `v1`/`v2` matching), and normalized title. Different papers sharing the same `<Stem>` are automatically disambiguated into separate directories with rewritten internal wikilinks—never overwriting another paper's body and never mixing `<!-- USER-NOTES-START -->` human notes.
+- **Strict Pre-Write YAML Validation (`scripts/save_to_obsidian.py`)**: Replaced permissive warning-only frontmatter parsing with a strict zero-dependency YAML syntax & schema validator that fails fast before creating directories or writing any file (blocking unclosed quotes, tab indentation, unquoted `: ` in scalars, duplicate keys, wrong types, invalid dates, and malformed `doi`/`arxiv_id`).
+
+### Changed
+- **Demand-Driven Output Modes**: Delivers single-focus **Brief** (`_Brief.md`), **Deep Notes** (`_Notes.md`), or **Advisor Q&A** (`_AdvisorQA.md`) on demand via new `save-doc` subcommand and incremental Domain MOC updates; reserves the full 3-file bundle (`save-bundle`) for explicit full deep-reading requests, defaulting to Brief when unspecified.
+- **Abstract-Only Guardrail**: Enforces `input_scope: "abstract-only"` in both instructions and code—clearly separating author claims from a full-text verification checklist while deferring peer-review verdicts/ratings (`reviewer_decision: "Deferred (Abstract-Only)"` or `""`).
+- **Local & ChatGPT Single Source of Truth**: Refactored `SKILL.md` with `<!-- SHARED-CORE-START/END -->` markers and updated `scripts/build_chatgpt_pack.py` (with `--check`) to derive `CUSTOM_GPT_INSTRUCTIONS.md` verbatim from `SKILL.md`, eliminating local-vs-ChatGPT drift.
+- **Elevated Core Backbone**: Centered all reading modes around **Contribution → Method → Evidence** attribution tracing.
+
+### Added
+- `save-doc` and `validate` subcommands in `scripts/save_to_obsidian.py`, plus `--doi` / `--arxiv-id` flags.
+- `--check` parity verification mode in `scripts/build_chatgpt_pack.py` and expanded regression tests in `.github/workflows/ci.yml`.
+
+## [1.0.0] - 2026-11-30
+
+### Added
+- **Core Skill (`SKILL.md`)**: Portable `agentskills.io`-compliant academic paper reading mentor for Antigravity, Claude Code, Codex CLI, and ChatGPT.
+- **8-Persona Dynamic Crew (`references/agents-roster.md`)**: Pure emoji nicknames (`🦊 老狐狸`, `👨‍🍳 掌勺大厨`, `🦸 superhero`, `⚔️ 大将军`, `🦊 小狐狸`, `🎭 显眼包`, `🐋 鲸鱼`, `🐰 纯良小白兔`) with stage-based 2–3 agent routing.
+- **Supervisor Mindset (`references/supervisor-mindset.md`)**: PI framing verdicts, L0–L4 evidence hierarchy, attribution discipline, `CRITICAL/MAJOR/MINOR` peer review with data-refuted guardrails, 5-axis + 4-probe + F1–F10 fatal-flaw idea screening, 9-class concern taxonomy, 4 empirical advisor mindsets, and silent self-adversarial review.
+- **Anti-AI-Fluff Style (`references/humanizer-style.md`)**: 24-pattern AI-tone filter keeping headings clean while preserving role-specific emoji prefixes.
+- **Three-File Obsidian Output**: `_Brief.md` (1-min overview, supervisor verdict, conditional A/B/C rating when user states research field, verified BibTeX/GB/IEEE/APA citations), `_Notes.md` (0–10 section deep reading + mock peer review), and `_AdvisorQA.md` (collapsible Q&A + follow-up drills + recovery scripts).
+- **8 University College Lenses (`references/disciplines/`)**: `cs-ai`, `ee-info`, `automation-control`, `mechanical-energy`, `materials-chem`, `math-physics`, `econ-management`, and `interdisciplinary`, plus `_TEMPLATE.md` for community extensions.
+- **Zero-Plugin Obsidian Automation (`scripts/`)**: `init_obsidian_vault.py`, `save_to_obsidian.py` (with `<!-- USER-NOTES-START -->` human-note protection and dual-vault isolation), `install.sh`, and `build_chatgpt_pack.py`.
+- **Documentation & GitHub Workflows**: `docs/USER_GUIDE.md`, `docs/OBSIDIAN_SETUP.md`, bilingual READMEs, Issue/PR templates, and GitHub Actions CI.
