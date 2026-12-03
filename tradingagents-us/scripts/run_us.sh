@@ -3,7 +3,7 @@
 # Runs TradingAgents (upstream, US) via local muse2api. Reads key without printing it. Research only.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-K=$(grep '^MUSE2API_KEY=' /workspace/muse2api/.env | cut -d= -f2-)
+K=$(grep '^MUSE2API_KEY=' muse2api/.env | cut -d= -f2-)
 export OPENAI_COMPATIBLE_API_KEY="$K"; unset K
 export TRADINGAGENTS_LLM_PROVIDER=openai_compatible
 export TRADINGAGENTS_LLM_BACKEND_URL=http://127.0.0.1:18610/v1
