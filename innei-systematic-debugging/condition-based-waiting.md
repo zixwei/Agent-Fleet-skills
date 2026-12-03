@@ -68,7 +68,9 @@ async function waitFor<T>(
 
   while (true) {
     const result = condition();
-    if (result) return result;
+    // Only undefined, null and false mean "not ready yet". A legitimate
+    // falsy value such as 0 or '' must be returned, not polled past.
+    if (result !== undefined && result !== null && result !== false) return result;
 
     if (Date.now() - startTime > timeoutMs) {
       throw new Error(`Timeout waiting for ${description} after ${timeoutMs}ms`);
