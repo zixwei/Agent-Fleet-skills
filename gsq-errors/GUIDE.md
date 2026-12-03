@@ -6,7 +6,7 @@ description: Use when a gs_quant call fails or misbehaves: PricingFuture attribu
 > **Source:** adapted from Goldman Sachs' official `gs_quant` package v2.2.1 (Apache-2.0),
 > `gs_quant/skills/gs-quant-overview/` — https://github.com/goldmansachs/gs-quant . Original text kept below.
 >
-> **Run code with the isolated venv:** `/workspace/stock-skills/gs-quant/.venv/bin/python script.py` (or `/workspace/stock-skills/gs-quant/.venv/bin/python -c "..."`). Never use system python, never `pip install` into it.
+> **Run code with the isolated venv:** `stock-skills/gs-quant/.venv/bin/python script.py` (or `stock-skills/gs-quant/.venv/bin/python -c "..."`). Never use system python, never `pip install` into it.
 >
 > **Credentials:** These errors come from credentialed Marquee calls. The one you will see without an account is `MqUninitialisedError: GsSession is not initialised` — that means credentials are missing, not a bug; tell the user plainly.
 > Never print, log, or hard-code `client_id` / `client_secret`; read them from environment variables (e.g. `GS_CLIENT_ID`, `GS_CLIENT_SECRET`) only if the user has supplied them.
