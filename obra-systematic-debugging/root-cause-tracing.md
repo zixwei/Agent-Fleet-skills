@@ -53,8 +53,8 @@ WorktreeManager.createSessionWorktree(projectDir, sessionId)
 ### 4. Keep Tracing Up
 **What value was passed?**
 - `projectDir = ''` (empty string!)
-- Empty string as `cwd` resolves to `process.cwd()`
-- That's the source code directory!
+- Node's `execFile` does NOT treat an empty `cwd` as `process.cwd()`: it rejects with `ENOENT`, so `git init` never runs and nothing is created in the source directory.
+- The failure surfaces as a spawn `ENOENT` error, not as a `.git` directory in the wrong place.
 
 ### 5. Find Original Trigger
 **Where did empty string come from?**
@@ -108,10 +108,12 @@ Runs tests one-by-one, stops at first polluter. See script for usage.
 
 ## Real Example: Empty projectDir
 
-**Symptom:** `.git` created in `packages/core/` (source code)
+**Symptom:** `Session.create()` fails with `ENOENT` — `git init` never runs
+
+**What actually happens:** Node's `execFile` rejects an empty `cwd` with `ENOENT` instead of defaulting to `process.cwd()`, so no `.git` directory is created anywhere. The empty string is still the bug, but the symptom is a spawn failure, not pollution in the source tree.
 
 **Trace chain:**
-1. `git init` runs in `process.cwd()` ← empty cwd parameter
+1. `execFile` rejects with `ENOENT` ← empty `cwd` parameter (`projectDir = ''`)
 2. WorktreeManager called with empty projectDir
 3. Session.create() passed empty string
 4. Test accessed `context.tempDir` before beforeEach
