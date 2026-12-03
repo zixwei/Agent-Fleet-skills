@@ -6,7 +6,7 @@ description: Use when constructing gs_quant trades: IR swaps, cross-currency swa
 > **Source:** adapted from Goldman Sachs' official `gs_quant` package v2.2.1 (Apache-2.0),
 > `gs_quant/skills/gs-quant-overview/` — https://github.com/goldmansachs/gs-quant . Original text kept below.
 >
-> **Run code with the isolated venv:** `/workspace/stock-skills/gs-quant/.venv/bin/python script.py` (or `/workspace/stock-skills/gs-quant/.venv/bin/python -c "..."`). Never use system python, never `pip install` into it.
+> **Run code with the isolated venv:** `stock-skills/gs-quant/.venv/bin/python script.py` (or `stock-skills/gs-quant/.venv/bin/python -c "..."`). Never use system python, never `pip install` into it.
 >
 > **Credentials:** Building instrument objects is local and free. 🔒 Anything that resolves or prices them (`resolve()`, `calc()`, `.price()`, risk measures like `IRDelta`, `FXDelta`) needs a Marquee account.
 > Never print, log, or hard-code `client_id` / `client_secret`; read them from environment variables (e.g. `GS_CLIENT_ID`, `GS_CLIENT_SECRET`) only if the user has supplied them.
