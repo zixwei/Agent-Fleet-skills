@@ -6,7 +6,7 @@ description: Use when fetching Marquee market or reference data with gs_quant's 
 > **Source:** adapted from Goldman Sachs' official `gs_quant` package v2.2.1 (Apache-2.0),
 > `gs_quant/skills/gs-quant-overview/` — https://github.com/goldmansachs/gs-quant . Original text kept below.
 >
-> **Run code with the isolated venv:** `/workspace/stock-skills/gs-quant/.venv/bin/python script.py` (or `/workspace/stock-skills/gs-quant/.venv/bin/python -c "..."`). Never use system python, never `pip install` into it.
+> **Run code with the isolated venv:** `stock-skills/gs-quant/.venv/bin/python script.py` (or `stock-skills/gs-quant/.venv/bin/python -c "..."`). Never use system python, never `pip install` into it.
 >
 > **Credentials:** 🔒 **CREDENTIAL-ONLY.** Everything in this skill calls the Goldman Sachs Marquee API and requires an authenticated `GsSession` (OAuth `client_id`/`client_secret` issued to GS institutional clients). Without them, calls fail with `MqUninitialisedError: GsSession is not initialised`. If the user has no Marquee account, say so and offer the free local alternative (`gsq-timeseries-free`). Dataset entitlements are also per-dataset; some datasets need separate licensing.
 > Never print, log, or hard-code `client_id` / `client_secret`; read them from environment variables (e.g. `GS_CLIENT_ID`, `GS_CLIENT_SECRET`) only if the user has supplied them.
