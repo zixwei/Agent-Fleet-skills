@@ -5,7 +5,7 @@ Usage examples (print(...), calls to the skill's own functions at top level, loo
 so loading makes no network calls except module-level session setup.
 
     from skill_loader import load_skill
-    s = load_skill("/workspace/stock-skills/a-stock-data/SKILL.md")
+    s = load_skill("a-stock-data/SKILL.md")
     df = s.tencent_kline("600519", count=5)
 """
 import ast, re, sys, types, warnings
