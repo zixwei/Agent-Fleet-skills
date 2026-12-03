@@ -6,7 +6,7 @@ description: Use when writing or debugging any gs_quant (Goldman Sachs GS Quant)
 > **Source:** adapted from Goldman Sachs' official `gs_quant` package v2.2.1 (Apache-2.0),
 > `gs_quant/skills/gs-quant-overview/` — https://github.com/goldmansachs/gs-quant . Original text kept below.
 >
-> **Run code with the isolated venv:** `/workspace/stock-skills/gs-quant/.venv/bin/python script.py` (or `/workspace/stock-skills/gs-quant/.venv/bin/python -c "..."`). Never use system python, never `pip install` into it.
+> **Run code with the isolated venv:** `stock-skills/gs-quant/.venv/bin/python script.py` (or `stock-skills/gs-quant/.venv/bin/python -c "..."`). Never use system python, never `pip install` into it.
 >
 > **Credentials:** 🔒 Sessions, `resolve()` and `Portfolio.calc/resolve` need a Marquee account (OAuth client id/secret). Constructing instrument/Portfolio objects is local and free. Kerberos/SSO is GS-internal only (unavailable). For free local analytics on your own price data see `gsq-timeseries-free`.
 > Never print, log, or hard-code `client_id` / `client_secret`; read them from environment variables (e.g. `GS_CLIENT_ID`, `GS_CLIENT_SECRET`) only if the user has supplied them.
