@@ -6,11 +6,11 @@ description: Use when writing a new gs_quant timeseries measure with @plot_measu
 > **Source:** adapted from Goldman Sachs' official `gs_quant` package v2.2.1 (Apache-2.0),
 > `gs_quant/skills/gs-quant-overview/` — https://github.com/goldmansachs/gs-quant . Original text kept below.
 >
-> **Run code with the isolated venv:** `/workspace/stock-skills/gs-quant/.venv/bin/python script.py` (or `/workspace/stock-skills/gs-quant/.venv/bin/python -c "..."`). Never use system python, never `pip install` into it.
+> **Run code with the isolated venv:** `stock-skills/gs-quant/.venv/bin/python script.py` (or `stock-skills/gs-quant/.venv/bin/python -c "..."`). Never use system python, never `pip install` into it.
 >
 > **Credentials:** Writing and unit-testing a measure with mocked sessions is local and free. 🔒 Running the measure against real Marquee data needs an account.
 > Never print, log, or hard-code `client_id` / `client_secret`; read them from environment variables (e.g. `GS_CLIENT_ID`, `GS_CLIENT_SECRET`) only if the user has supplied them.
-> **Grok Bot adaptation:** this is a contributor guide for the gs-quant source repo. Work in a clone (e.g. `/workspace/gsq-src`). Where the original says `uv run pytest ...` or `ruff ...`, you may instead use `/workspace/stock-skills/gs-quant/.venv/bin/python -m pytest ...` (install pytest/ruff into the venv first only if the user agrees).
+> **Grok Bot adaptation:** this is a contributor guide for the gs-quant source repo. Work in a clone (e.g. `gsq-src`). Where the original says `uv run pytest ...` or `ruff ...`, you may instead use `stock-skills/gs-quant/.venv/bin/python -m pytest ...` (install pytest/ruff into the venv first only if the user agrees).
 
 > **Cross-references:** the original text refers to sibling files by name. Map them to Grok Bot skills:
 > - `pricing.md` → skill `gsq-pricing`
