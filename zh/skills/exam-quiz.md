@@ -1,6 +1,6 @@
 # exam-quiz — zh 学生侧文案包
 
-> 仅提供学生文案；行为事实源是 [skills/exam-quiz/SKILL.md](../../../skills/exam-quiz/SKILL.md)。
+> 仅提供学生文案；行为事实源是 [skills/exam-quiz/SKILL.md](../../exam-quiz/SKILL.md)。
 
 ## Student-facing Output
 

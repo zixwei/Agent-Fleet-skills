@@ -1,6 +1,6 @@
 # exam-ingest — zh 学生侧文案包
 
-> 本文件是学生可见文案的 zh 语言包；行为逻辑在 [skills/exam-ingest/SKILL.md](../../../skills/exam-ingest/SKILL.md)（控制层，单一事实源）。
+> 本文件是学生可见文案的 zh 语言包；行为逻辑在 [skills/exam-ingest/SKILL.md](../../exam-ingest/SKILL.md)（控制层，单一事实源）。
 
 ## Student-facing Output
 按校验器就绪状态选择回执，不能把“程序跑完”统一说成“可以开讲”。

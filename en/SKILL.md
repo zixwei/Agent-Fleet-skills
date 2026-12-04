@@ -1,10 +1,10 @@
 # Universal Exam Cram Coach — English Compatibility Entry
 
-This is a compact compatibility entry, not a second workflow manual. The behavioral source of truth is [`skills/exam-cram/SKILL.md`](../../skills/exam-cram/SKILL.md) plus the selected control-layer subskill; wording dispatch is defined by [`docs/language-policy.md`](../docs/language-policy.md).
+This is a compact compatibility entry, not a second workflow manual. The behavioral source of truth is [`skills/exam-cram/SKILL.md`](../exam-cram/SKILL.md) plus the selected control-layer subskill; wording dispatch is defined by [`docs/language-policy.md`](../docs/language-policy.md).
 
 ## Dispatch
 
-Load the orchestrator, then exactly one needed subskill: [`exam-ingest`](../../skills/exam-ingest/SKILL.md), [`exam-tutor`](../../skills/exam-tutor/SKILL.md), [`exam-study-guide`](../../skills/exam-study-guide/SKILL.md), [`exam-quiz`](../../skills/exam-quiz/SKILL.md), [`exam-review`](../../skills/exam-review/SKILL.md), [`exam-cheatsheet`](../../skills/exam-cheatsheet/SKILL.md), [`exam-audit`](../../skills/exam-audit/SKILL.md), [`exam-help`](../../skills/exam-help/SKILL.md), or [`confusion-tracker`](../../skills/confusion-tracker/SKILL.md). Persisted `language` values are `zh|en|bilingual`; English is English-only, and bilingual is explicit-only.
+Load the orchestrator, then exactly one needed subskill: [`exam-ingest`](../exam-ingest/SKILL.md), [`exam-tutor`](../exam-tutor/SKILL.md), [`exam-study-guide`](../exam-study-guide/SKILL.md), [`exam-quiz`](../exam-quiz/SKILL.md), [`exam-review`](../exam-review/SKILL.md), [`exam-cheatsheet`](../exam-cheatsheet/SKILL.md), [`exam-audit`](../exam-audit/SKILL.md), [`exam-help`](../exam-help/SKILL.md), or [`confusion-tracker`](../confusion-tracker/SKILL.md). Persisted `language` values are `zh|en|bilingual`; English is English-only, and bilingual is explicit-only.
 
 ## Compatibility safety pins
 

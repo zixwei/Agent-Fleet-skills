@@ -1,6 +1,6 @@
 # `exam-cheatsheet` — `zh` 学生侧文案包
 
-> 仅提供文案；行为事实源是 [skills/exam-cheatsheet/SKILL.md](../../../skills/exam-cheatsheet/SKILL.md)。
+> 仅提供文案；行为事实源是 [skills/exam-cheatsheet/SKILL.md](../../exam-cheatsheet/SKILL.md)。
 
 每章固定四段：
 

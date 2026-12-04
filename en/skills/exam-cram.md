@@ -1,6 +1,6 @@
 # exam-cram — en student-facing pack
 
-> Wording only; behavior lives in [skills/exam-cram/SKILL.md](../../../skills/exam-cram/SKILL.md).
+> Wording only; behavior lives in [skills/exam-cram/SKILL.md](../../exam-cram/SKILL.md).
 
 ## Student-facing Output
 

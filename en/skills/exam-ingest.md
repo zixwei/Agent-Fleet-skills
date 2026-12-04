@@ -1,6 +1,6 @@
 # exam-ingest — en student-facing pack
 
-> This file is the en language pack for student-visible wording; behavior lives in [skills/exam-ingest/SKILL.md](../../../skills/exam-ingest/SKILL.md) (the control layer, single source of truth).
+> This file is the en language pack for student-visible wording; behavior lives in [skills/exam-ingest/SKILL.md](../../exam-ingest/SKILL.md) (the control layer, single source of truth).
 
 ## Student-facing Output
 Use the receipt matching validator readiness; never turn process completion into a generic “ready” claim.

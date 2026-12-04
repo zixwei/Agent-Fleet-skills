@@ -1,10 +1,10 @@
 # 极速备考教练——中文兼容入口
 
-本文件是简体中文兼容入口，不是第二份流程手册。行为唯一事实源是 [`skills/exam-cram/SKILL.md`](../../skills/exam-cram/SKILL.md) 与当前子技能；文案派发见 [`docs/language-policy.md`](../docs/language-policy.md)。
+本文件是简体中文兼容入口，不是第二份流程手册。行为唯一事实源是 [`skills/exam-cram/SKILL.md`](../exam-cram/SKILL.md) 与当前子技能；文案派发见 [`docs/language-policy.md`](../docs/language-policy.md)。
 
 ## 装载
 
-先读总编排器，再只读当前需要的一项：[`exam-ingest`](../../skills/exam-ingest/SKILL.md)、[`exam-tutor`](../../skills/exam-tutor/SKILL.md)、[`exam-study-guide`](../../skills/exam-study-guide/SKILL.md)、[`exam-quiz`](../../skills/exam-quiz/SKILL.md)、[`exam-review`](../../skills/exam-review/SKILL.md)、[`exam-cheatsheet`](../../skills/exam-cheatsheet/SKILL.md)、[`exam-audit`](../../skills/exam-audit/SKILL.md)、[`exam-help`](../../skills/exam-help/SKILL.md) 或 [`confusion-tracker`](../../skills/confusion-tracker/SKILL.md)。持久化语言值为 `zh|en|bilingual`；`zh` 使用纯简体中文，双语只能显式选择。
+先读总编排器，再只读当前需要的一项：[`exam-ingest`](../exam-ingest/SKILL.md)、[`exam-tutor`](../exam-tutor/SKILL.md)、[`exam-study-guide`](../exam-study-guide/SKILL.md)、[`exam-quiz`](../exam-quiz/SKILL.md)、[`exam-review`](../exam-review/SKILL.md)、[`exam-cheatsheet`](../exam-cheatsheet/SKILL.md)、[`exam-audit`](../exam-audit/SKILL.md)、[`exam-help`](../exam-help/SKILL.md) 或 [`confusion-tracker`](../confusion-tracker/SKILL.md)。持久化语言值为 `zh|en|bilingual`；`zh` 使用纯简体中文，双语只能显式选择。
 
 ## 兼容安全钉
 
