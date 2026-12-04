@@ -13,14 +13,14 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit, mcp__codex__codex, mcp__c
 > wall-clock time and breaks the reviewer's round-to-round memory: zero new
 > signal, full token cost. Schedule the *external wait that precedes it* (work
 > ready → then review once), not the verdict. See
-> [`shared-references/external-cadence.md`](../shared-references/external-cadence.md).
+> [`shared-references/external-cadence.md`](shared-references/external-cadence.md).
 
 Get a multi-round critical review of research work from the selected external reviewer backend with maximum reasoning depth.
 
 ## Constants
 
 - REVIEWER_MODEL = `gpt-6-astra` — Default model for the Codex backend, reasoning effort `ultra` (deep-audit tier). Must be an OpenAI model (e.g., `gpt-6-astra`, `gpt-6.1-sol`). Manual backend uses a model the user chooses — it must be a recognized model from a different family (OpenAI, Anthropic, Google, DeepSeek, Moonshot/Kimi, Qwen).
-- **REVIEWER_BACKEND = `codex`** — Default: Codex MCP (ultra). Resolve `— reviewer:`, project `.aris/reviewer.json`, then this default using `reviewer_route.py` (`--host claude-code --tier deep`), per [reviewer-backends.md](../shared-references/reviewer-backends.md). Gemini/Antigravity, Grok, and Claude Code use that contract at every call below. Legacy Oracle/manual contracts remain in `reviewer-routing.md`; unavailable selected routes do not silently fall back.
+- **REVIEWER_BACKEND = `codex`** — Default: Codex MCP (ultra). Resolve `— reviewer:`, project `.aris/reviewer.json`, then this default using `reviewer_route.py` (`--host claude-code --tier deep`), per [reviewer-backends.md](shared-references/reviewer-backends.md). Gemini/Antigravity, Grok, and Claude Code use that contract at every call below. Legacy Oracle/manual contracts remain in `reviewer-routing.md`; unavailable selected routes do not silently fall back.
 
 ## Reviewer Calling Convention
 
@@ -192,7 +192,7 @@ Update project memory/notes with key review conclusions.
 > canonical report and cite the trace path there. **Default (no `— composed:` directive):
 > behave exactly as above — write the standalone review document.** Never infer composed
 > mode from a report file merely existing. Full rules:
-> [`shared-references/output-composition.md`](../shared-references/output-composition.md).
+> [`shared-references/output-composition.md`](shared-references/output-composition.md).
 
 ## Key Rules
 

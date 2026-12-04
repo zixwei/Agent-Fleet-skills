@@ -13,7 +13,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
 > machine-checkable metric** (Type-A), so its self-termination is safe
 > same-model — the reason not to wrap it is **scheduler duplication**, not the
 > verdict fence. See
-> [`shared-references/external-cadence.md`](../shared-references/external-cadence.md).
+> [`shared-references/external-cadence.md`](shared-references/external-cadence.md).
 
 Autonomously explore a design space: run → analyze → pick next parameters → repeat, until the objective is met or timeout is reached. Designed for computer architecture and EDA problems.
 

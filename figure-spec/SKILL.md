@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, mcp__codex__codex, mcp__antigravity__
 
 # FigureSpec: Deterministic JSON → SVG Figure Generation
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -57,7 +57,7 @@ unchanged.
 Resolve `$FIGURE_RENDERER` with the hybrid chain (layer 0 prefers the
 self-contained location for the owning SKILL; layers 1-4 are the
 shared-runtime chain documented in
-[`shared-references/integration-contract.md`](../shared-references/integration-contract.md) §2,
+[`shared-references/integration-contract.md`](shared-references/integration-contract.md) §2,
 Policy A — skill-local gate):
 
 ```bash

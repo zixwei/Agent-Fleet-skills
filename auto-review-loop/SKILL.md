@@ -14,7 +14,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit, Skill, Task, mcp__codex__
 > firing the verdict on wall-clock time instead of on artifact change: zero new
 > signal, full token cost. If you want to schedule something, schedule the
 > *external wait that precedes it* (experiments done → then run this once). See
-> [`shared-references/external-cadence.md`](../shared-references/external-cadence.md).
+> [`shared-references/external-cadence.md`](shared-references/external-cadence.md).
 
 Autonomously iterate: review → implement fixes → re-review, until an independent reviewer gives a policy-approved positive assessment or MAX_ROUNDS is reached.
 
@@ -46,7 +46,7 @@ Autonomously iterate: review → implement fixes → re-review, until an indepen
 Resolve reviewer selection before any review: invocation `— reviewer:` →
 project `.aris/reviewer.json` → host default. Use `reviewer_route.py` with
 `--host claude-code --tier regular` (or actual Copilot host), resolved per
-`integration-contract.md` §2, and [reviewer-backends.md](../shared-references/reviewer-backends.md).
+`integration-contract.md` §2, and [reviewer-backends.md](shared-references/reviewer-backends.md).
 Only the absence of both inline and project backend selection enters the
 automatic host protocol below. Invalid configuration is `REVIEW_UNAVAILABLE`.
 After the host default is determined, resolve any project model/effort against
@@ -245,9 +245,9 @@ uses its host-event evidence sidecar.
 ## Output Protocols
 
 > Follow these shared protocols for all output files:
-> - **[Output Versioning Protocol](../shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
-> - **[Output Manifest Protocol](../shared-references/output-manifest.md)** — log every output to MANIFEST.md
-> - **[Output Language Protocol](../shared-references/output-language.md)** — respect the project's language setting
+> - **[Output Versioning Protocol](shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
+> - **[Output Manifest Protocol](shared-references/output-manifest.md)** — log every output to MANIFEST.md
+> - **[Output Language Protocol](shared-references/output-language.md)** — respect the project's language setting
 
 ## Workflow
 
@@ -1028,7 +1028,7 @@ When loop ends (positive assessment or max rounds):
 
 - **Large file handling**: If the Write tool fails due to file size, immediately retry using Bash (`cat << 'EOF' > file`) to write in chunks. Do NOT ask the user for permission — just do it silently.
 
-- **Codex backend:** pin `model: gpt-6-astra` + `config: {"model_reasoning_effort": "xhigh"}` on the first call of every thread. `xhigh` is this loop's **regular tier** per [`reviewer-routing.md`](../shared-references/reviewer-routing.md), not the maximum — `ultra` belongs to the one-shot deep-audit skills and is slower and costlier per round. Do not raise this loop's tier; replies inherit the thread's pair, so changing it means a new thread. Follow the capability-fallback chain only for explicit capability errors.
+- **Codex backend:** pin `model: gpt-6-astra` + `config: {"model_reasoning_effort": "xhigh"}` on the first call of every thread. `xhigh` is this loop's **regular tier** per [`reviewer-routing.md`](shared-references/reviewer-routing.md), not the maximum — `ultra` belongs to the one-shot deep-audit skills and is slower and costlier per round. Do not raise this loop's tier; replies inherit the thread's pair, so changing it means a new thread. Follow the capability-fallback chain only for explicit capability errors.
 - **Native Copilot is an evidence-gated acceptance backend.** It never pins a
   reviewer model: Copilot selects the complementary rubber-duck model, and the
   helper verifies the actual cross-family pair from host events. A native

@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit, mcp__codex__codex, mcp__c
 
 # Result-to-Claim Gate
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -24,7 +24,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit, mcp__codex__codex, mcp__c
 > when the *results* change, not when the clock ticks). What you actually want
 > to schedule is the *external wait that precedes it* — experiments done → then
 > run this gate **once**. See
-> [`shared-references/external-cadence.md`](../shared-references/external-cadence.md).
+> [`shared-references/external-cadence.md`](shared-references/external-cadence.md).
 
 Experiments produce numbers; this gate decides what those numbers *mean*. Collect results from available sources, get a Codex judgment, then auto-route based on the verdict.
 
@@ -58,7 +58,7 @@ Assemble the key information:
 
 For every claim that cites a specific number + a source file, verify the evidence
 *exists* mechanically — no model call — to catch **hallucinated evidence** before
-the jury runs (see [`shared-references/evidence-precheck.md`](../shared-references/evidence-precheck.md)).
+the jury runs (see [`shared-references/evidence-precheck.md`](shared-references/evidence-precheck.md)).
 
 **1. Build the claims list.** From the cited numbers and their result files, write
 `[{"id", "value", "source"}, ...]` to `.aris/claims.json` (`source` is the result
@@ -238,7 +238,7 @@ See `shared-references/experiment-integrity.md` for the full integrity protocol.
 
 If `research-wiki/` exists, resolve `$WIKI_SCRIPT` per the canonical
 chain documented in
-[`shared-references/wiki-helper-resolution.md`](../shared-references/wiki-helper-resolution.md)
+[`shared-references/wiki-helper-resolution.md`](shared-references/wiki-helper-resolution.md)
 (Variant B — warn-and-skip for caller skills). The verdict / idea-outcome
 page edits below run on raw markdown and don't need the helper, but edges,
 query-pack rebuild, and the log line do. **This skill never edits a claim's

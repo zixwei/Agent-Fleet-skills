@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Edit, Write, mcp__codex__codex, WebSea
 
 # Citation Audit
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -23,7 +23,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Edit, Write, mcp__codex__codex, WebSea
 > on a timer adds no new signal (it changes only when the *bibliography*
 > changes). Schedule the *external wait that precedes it* — bibliography
 > finalized → then audit **once**. See
-> [`shared-references/external-cadence.md`](../shared-references/external-cadence.md).
+> [`shared-references/external-cadence.md`](shared-references/external-cadence.md).
 
 Verify every `\cite{...}` in a paper against three independent layers:
 

@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit, Agent(aris-fanout-leaf), 
 
 # Proof Checker: Rigorous Mathematical Verification & Fixing
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -24,7 +24,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit, Agent(aris-fanout-leaf), 
 > check whether a fix actually closed the gap it flagged. An external timer
 > re-enters from the top each tick, starting a fresh thread and losing that
 > memory. Schedule the *external wait that precedes it*, not the verdict. See
-> [`shared-references/external-cadence.md`](../shared-references/external-cadence.md).
+> [`shared-references/external-cadence.md`](shared-references/external-cadence.md).
 
 Systematically verify a mathematical proof via cross-model adversarial review, fix identified gaps, re-review until convergence, and generate a detailed audit report with proof-obligation accounting.
 
@@ -190,7 +190,7 @@ When the proof invokes any of the following, require explicit verification of AL
 >   **sequential fallback** and never a replacement Agent.
 >
 > This follows
-> [`shared-references/fan-out-pattern.md`](../shared-references/fan-out-pattern.md).
+> [`shared-references/fan-out-pattern.md`](shared-references/fan-out-pattern.md).
 > The leaf prompt repeats the assigned IDs, no-delegation, read-only,
 > no-verdict, and output-schema rules because workers do not inherit this skill.
 >

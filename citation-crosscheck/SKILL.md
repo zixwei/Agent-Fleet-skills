@@ -13,7 +13,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Agent, WebFetch, WebSearch
 > Re-running it on a timer adds no signal (the verdict changes only when the
 > *bibliography* changes).
 > Schedule the external wait that precedes it: bibliography finalized → run once. See
-> [`shared-references/external-cadence.md`](../shared-references/external-cadence.md).
+> [`shared-references/external-cadence.md`](shared-references/external-cadence.md).
 
 ## Why this exists (and how it differs from `citation-audit`)
 
@@ -222,7 +222,7 @@ pass a substitution that keeps the count.
 ### Step 2 — Launch A and B IN PARALLEL, blind to each other
 
 This is a read-only **extraction fan-out** in the sense of
-[`shared-references/fan-out-pattern.md`](../shared-references/fan-out-pattern.md): A
+[`shared-references/fan-out-pattern.md`](shared-references/fan-out-pattern.md): A
 and B are two shards that only *extract* records (each returns an `entries[]` set keyed by
 `dedup_key` — never by list position, never a B-visible cite key, never a quality ranking),
 and C emits a mechanical per-field delta, not a verdict. Each shard returns the
@@ -246,7 +246,7 @@ breadth/cost trade-off to bound — but note the ceiling this buys: two independ
 not an ensemble.
 
 > **Acceptance gate (provenance, per
-> [`shared-references/acceptance-gate.md`](../shared-references/acceptance-gate.md)).** This
+> [`shared-references/acceptance-gate.md`](shared-references/acceptance-gate.md)).** This
 > skill is **not a loop** and has no self-terminating accept gate; it runs once over a fixed
 > citation set. Its gates split cleanly:
 > - **Type-A (executor may self-judge):** the `dedup_key` join balanced; every entry carries a
@@ -319,7 +319,7 @@ about any citation, only that the two extractions line up before C diffs them.
 
 > **C extracts, it does not adjudicate.** Computing a field-by-field delta is mechanical
 > extraction; deciding that an entry *is* `MATCH` (i.e. admitting it as correct) is the
-> acceptance verdict, which [`shared-references/fan-out-pattern.md`](../shared-references/fan-out-pattern.md)
+> acceptance verdict, which [`shared-references/fan-out-pattern.md`](shared-references/fan-out-pattern.md)
 > reserves for the executor. So C emits **per-field evidence**, not a per-entry verdict:
 > for each field it reports `same` / `differs` (with both values verbatim) / `absent`, plus
 > the routing flags below. The main agent assigns every final
@@ -367,7 +367,7 @@ in the trust path at all: a faulty or adversarial C that omits a differing field
 `blind:true`, or *drops a routing flag* can neither obtain a `MATCH` nor wave an entry through,
 because the gate never takes C's word for the diff **or** the routing.
 
-> **Resolver note (owner-local, per [`shared-references/integration-contract.md`](../shared-references/integration-contract.md)).**
+> **Resolver note (owner-local, per [`shared-references/integration-contract.md`](shared-references/integration-contract.md)).**
 > `cx_verify.py` is a single-skill helper born under this skill's own `scripts/` (Layer 0 +
 > the owner-local `.aris/skills/citation-crosscheck/scripts/` chain below). It deliberately
 > ships **no** `tools/cx_verify.py` shim: unlike the Phase-3 *moves* (`figure_renderer.py`

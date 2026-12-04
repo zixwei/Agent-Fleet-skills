@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, Skil
 
 # Full Research Pipeline: Idea → Experiments → Submission
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -25,7 +25,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, Skil
 > Every such verdict stays on its own skill's internal cadence and terminates in
 > the cross-model jury. A heartbeat may say "keep going," never "good enough."
 > See
-> [`shared-references/external-cadence.md`](../shared-references/external-cadence.md)
+> [`shared-references/external-cadence.md`](shared-references/external-cadence.md)
 > (overnight-pipeline rule + stall detection & forced structural pivot). At heartbeat
 > startup, touch the run state first each tick and register this run with the watchdog
 > `loop` type (so a silent death surfaces as STALE); unregister on completion. The
@@ -106,7 +106,7 @@ It orchestrates up to four major workflows in sequence. Workflow 3 (paper writin
 
 This pipeline is long and can fail mid-run; it tracks per-stage state via
 `run_state.py` so you can resume instead of restarting (see
-[`shared-references/resumable-runs.md`](../shared-references/resumable-runs.md)).
+[`shared-references/resumable-runs.md`](shared-references/resumable-runs.md)).
 Skip this whole section if `RESUMABLE = false`.
 
 Resolve the helper via the canonical chain (integration-contract §2):
@@ -149,7 +149,7 @@ is re-validated on the next resume — the acceptance obligation is never skippe
 
 Only when an unattended heartbeat is driving this run (overnight `/loop` /
 `CronCreate`). Skip otherwise. Doctrine + rationale:
-[`shared-references/external-cadence.md`](../shared-references/external-cadence.md)
+[`shared-references/external-cadence.md`](shared-references/external-cadence.md)
 → "Stall detection & forced structural pivot". This is a Type-A signal — it counts
 findings and changes *direction*, never *judges quality*.
 
@@ -387,9 +387,9 @@ Skip this step if `RENDER_HTML = false`.
 ## Output Protocols
 
 > Follow these shared protocols for all output files:
-> - **[Output Versioning Protocol](../shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
-> - **[Output Manifest Protocol](../shared-references/output-manifest.md)** — log every output to MANIFEST.md
-> - **[Output Language Protocol](../shared-references/output-language.md)** — respect the project's language setting
+> - **[Output Versioning Protocol](shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
+> - **[Output Manifest Protocol](shared-references/output-manifest.md)** — log every output to MANIFEST.md
+> - **[Output Language Protocol](shared-references/output-language.md)** — respect the project's language setting
 
 ## Key Rules
 

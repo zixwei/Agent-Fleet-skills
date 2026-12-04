@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, Skill, mcp__codex__codex,
 
 # Workflow 1.5: Experiment Bridge
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -199,7 +199,7 @@ Wait for completion. Verify:
 - Output format matches expectations
 
 For environment/preparation failures, apply the inherited stop condition in
-[`compute-env-contract.md`](../shared-references/compute-env-contract.md) §5
+[`compute-env-contract.md`](shared-references/compute-env-contract.md) §5
 before the code-repair loop below. Preserve attempts across `/run-experiment`
 calls; missing access, authentication, networking or driver support is not fixed
 by rewriting the training script. The following budget remains for code fixes.
@@ -366,9 +366,9 @@ Ready for Workflow 2:
 ## Output Protocols
 
 > Follow these shared protocols for all output files:
-> - **[Output Versioning Protocol](../shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
-> - **[Output Manifest Protocol](../shared-references/output-manifest.md)** — log every output to MANIFEST.md
-> - **[Output Language Protocol](../shared-references/output-language.md)** — respect the project's language setting
+> - **[Output Versioning Protocol](shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
+> - **[Output Manifest Protocol](shared-references/output-manifest.md)** — log every output to MANIFEST.md
+> - **[Output Language Protocol](shared-references/output-language.md)** — respect the project's language setting
 
 ## Key Rules
 

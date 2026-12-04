@@ -17,7 +17,7 @@ Task: $ARGUMENTS
 - **Local-first**: run `modal run` from your laptop. Code, data, and results stay local; only the GPU function runs remotely.
 - **Reproducible environments**: dependencies declared in code via `modal.Image`, not system-level packages.
   Treat the `modal.Image` chain as the RENDERED form of the declarative env spec in
-  `../shared-references/compute-env-contract.md` — same spec fields (base, ordered
+  `shared-references/compute-env-contract.md` — same spec fields (base, ordered
   pip phases, env vars, smoke probes), same `env:<name>@<specHash>` ledger entry in
   `.aris/compute/modal.md`, same three-tier validation before a long run.
 

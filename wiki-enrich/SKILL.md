@@ -227,7 +227,7 @@ Also rebuild `query_pack.md` once at the end (single `python3 "$WIKI_SCRIPT" reb
 
 > Follow the shared protocols:
 > - **No `MANIFEST.md` entry.** This skill edits existing scaffolded pages in place rather than generating new artifacts. The audit trail lives in `research-wiki/log.md` (Step 2.6), with provenance per paper. Adding a `wiki-enrich` stage to `shared-references/output-manifest.md` is out of scope for this PR.
-> - **[Output Language Protocol](../shared-references/output-language.md)** — respect the project's language setting.
+> - **[Output Language Protocol](shared-references/output-language.md)** — respect the project's language setting.
 
 ## Key Rules
 

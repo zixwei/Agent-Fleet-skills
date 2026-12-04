@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, mcp__codex__codex, mcp__a
 
 # Kill Argument Exercise: Adversarial Attack-Defense Review
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -24,7 +24,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, mcp__codex__codex, mcp__a
 > attack changes only when the *paper* changes). Schedule the *external wait
 > that precedes it* — draft stable → then run this **once** before submission.
 > See
-> [`shared-references/external-cadence.md`](../shared-references/external-cadence.md).
+> [`shared-references/external-cadence.md`](shared-references/external-cadence.md).
 
 Stress-test the headline claims of a paper against the strongest possible rejection argument: **$ARGUMENTS**
 
@@ -159,7 +159,7 @@ Save the returned `threadId` for the trace; do NOT pass it to Thread 2.  Save th
 
 **Default OFF.** The deliverable of this skill *is* a verdict — the single
 strongest rejection paragraph — and
-[`shared-references/fan-out-pattern.md`](../shared-references/fan-out-pattern.md)
+[`shared-references/fan-out-pattern.md`](shared-references/fan-out-pattern.md)
 is explicit: **do not fan out the verdict; fan out only the evidence that
 feeds it.** The default single-commitment attack (Step 2) is deliberate —
 forcing one paragraph produces sharper feedback than a balanced list (see *Why
