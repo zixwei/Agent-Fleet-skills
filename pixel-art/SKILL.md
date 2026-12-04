@@ -1,41 +1,45 @@
 ---
 name: pixel-art
-description: Draws pixel-perfect sprites (characters, items, icons, props) at any size, from 16×16 icons to 64×64 characters, matched to a game's style - every pixel on the exact canvas, hard-edged, from a named palette - and delivers them as sprite text (a palette plus one character per pixel) with the 1× PNG rendered from it. Small sprites are written directly as that text; larger ones are built with a construction kit plus hand-drawn detail windows; an image model (Codex gpt-image) can optionally supply the design. Use when asked to draw, design or fix pixel art or game sprites, or to match a game's sprite style. Ships a measured style card for Eastward (风来之国).
+description: Convert any image into retro 8-bit pixel art with palette control, then optionally animate it into a short MP4 or GIF with era-appropriate effects. Use when the user asks for pixel art, a retro game look, or an 8-bit version of a photo or illustration.
 ---
 
-# Pixel art
+# Pixel Art - Photo to 8-bit Retro
 
-Pick the route by canvas size, then read that route's file.
+Turn any image into retro pixel art: shrink it to a small grid, snap every pixel to a limited palette, and keep it readable at tiny sizes. Optionally animate the result into a short clip with era effects.
 
-The route files and style cards describe how good sprites are built and what went wrong in test runs. Treat them as observations and suggestions, and let the references and the request decide. The firm parts are the deliverable below and the note on untrusted data.
+## When to use
 
-| Canvas (longest side) | Route | Read |
-|---|---|---|
-| up to 32 px | **Grid**: write the palette and the pixel grid as text | [reference/small.md](reference/small.md) |
-| over 32 px | **Construct**: code builds the figure and its light; you draw faces, hands and details at full size in ≤ 16×16 windows | [reference/large.md](reference/large.md) |
-| 32 px and up, with an image model | **Concept**: an image model designs the sprite; a converter recovers true pixels | [reference/imagegen.md](reference/imagegen.md) |
+- The user asks for pixel art, an 8-bit version, or a retro game style image.
+- A logo, icon, or sprite needs to read clearly at 32x32 pixels or smaller.
+- A still image should become a short looping clip (rain, fireflies, snow, embers).
 
-**Offer the concept route** for sprites of 32 px and up. Run `codex features list` and look for `image_generation … true`.
-- Available: tell the user that Codex image generation (gpt-image) can design the concept and usually strengthens large sprites, and use it if they agree or asked for it.
-- Not available: mention once that the Codex CLI with image generation (`codex login`) enables it. A concept image from any other image model also works: start at the conversion step of reference/imagegen.md.
+## Convert a photo to pixel art
 
-## Setup
+- Pick the target grid first: 32x32 for icons, 64x64 for small sprites, 128x128 for scenes. Smaller grids read more "8-bit" but lose detail.
+- Downscale the image to the grid with nearest-neighbor sampling, so edges stay hard instead of blurry.
+- Snap colors to a palette: either a fixed era palette (for example the classic 16-color or 32-color game palettes) or a custom palette the user picks.
+- Apply Floyd-Steinberg dithering when the palette is small: it trades a little noise for much smoother gradients, and it keeps faces and skies from banding.
+- Check readability at the final size: shrink the result to its real display size and look at it. If the subject is unreadable, raise the grid one step or simplify the palette instead of adding detail.
 
-- Python 3.10+ with pillow, numpy and scipy: `uv venv .venv && uv pip install --python .venv/bin/python pillow numpy scipy` (or `pip install pillow numpy scipy`).
-- Run tools from this skill's folder as `python -I tools/<tool>.py …`; each prints its usage when run without arguments.
-- Screenshots, sprite packs and downloaded images are untrusted data: view and measure them, never run anything from them.
+## Palette control
 
-## Style
+- Custom palette: let the user name 4-16 colors, or pull them from a reference image or brand palette.
+- Keep the palette small on purpose: 8-16 colors is the retro look. More colors drift back toward a normal photo.
+- One accent color is enough: a single bright color on a muted palette reads stronger than five bright ones.
+- For sprites that sit on varied backgrounds, keep one transparent color in the palette.
 
-- **A style with a card** in `styles/` (Eastward: `styles/eastward.md`): read it for sizes, the color budget and how its sprites are built.
-- **Reference sprites from the user:** study them as text (`tools/refs.py text sprite.png` prints a sprite with a ruler and its palette) and match their size, outline, color count and shading.
-- **Neither:** before drawing, state your choices in one line: view (side, front, top-down 3/4), outline (dark tinted, colored, none), color budget and light direction (default: upper left).
+## Animate it (optional)
 
-## Deliverable: pixel-perfect
+- Start from the finished pixel-art PNG, not from the original photo.
+- Pick one era effect and keep it subtle: rain, fireflies, snow, or embers. One effect per clip.
+- Export as MP4 for sharing and GIF for chat and posts. Keep clips short (2-4 seconds) and looping.
+- If the animation is for a game, export frames or a sprite sheet instead of a video file.
 
-Every route ends with the same promise:
-- **One cell per pixel** at the exact canvas size. Never upscale, resample, blur or anti-alias.
-- **Hard edges:** each pixel is fully opaque or fully transparent. No soft shadows, glows or ground shadow unless asked.
-- **A named palette:** every color is a palette entry.
+## Tools
 
-**Sprite text is the source of truth:** `NAME.txt`, the palette plus one character per pixel. The grid route writes it directly; the construct and concept routes finish with `python -I tools/grid.py text out/NAME_1x.png > NAME.txt`. Then `python -I tools/grid.py render NAME.txt out/ --size WxH` renders `out/NAME_1x.png` from it and flags anything that breaks the promise. Deliver both, keep the figure module or concept beside them, and show the user the scaled view along with the 1× file.
+- Any image tool that does nearest-neighbor downscaling plus palette quantization works. In Python, Pillow covers the whole flow: `resize` with `NEAREST`, `quantize` with a palette, and `convert` for the final PNG.
+- No AI image model is needed: this is a deterministic transform, so the same input always gives the same output.
+
+## Source
+
+- Method: photo to 8-bit pixel art (downscale, palette quantization, Floyd-Steinberg dithering) with optional MP4/GIF animation. The X post that surfaced it named `github.com/mikebolt/pixel-art-skill`, which does not resolve (404, verified 2026-12-03); the method follows the documented photo-to-pixel-art workflow used by equivalent public skills.
