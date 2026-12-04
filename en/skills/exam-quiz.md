@@ -1,6 +1,6 @@
 # exam-quiz — en student-facing pack
 
-> Student wording only; [skills/exam-quiz/SKILL.md](../../../skills/exam-quiz/SKILL.md) is the behavioral source of truth.
+> Student wording only; [skills/exam-quiz/SKILL.md](../../exam-quiz/SKILL.md) is the behavioral source of truth.
 
 ## Student-facing Output
 

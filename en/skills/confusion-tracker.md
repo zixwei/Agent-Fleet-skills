@@ -1,6 +1,6 @@
 # confusion-tracker — en student-facing pack
 
-> This file is the en language pack for student-visible wording; behavior lives in [skills/confusion-tracker/SKILL.md](../../../skills/confusion-tracker/SKILL.md) (the control layer, single source of truth).
+> This file is the en language pack for student-visible wording; behavior lives in [skills/confusion-tracker/SKILL.md](../../confusion-tracker/SKILL.md) (the control layer, single source of truth).
 
 Table format in the progress file (the `序号` column auto-increments over existing records):
 

@@ -1,6 +1,6 @@
 # exam-cram — zh 学生侧文案包
 
-> 这里只放文案；行为见 [skills/exam-cram/SKILL.md](../../../skills/exam-cram/SKILL.md)。
+> 这里只放文案；行为见 [skills/exam-cram/SKILL.md](../../exam-cram/SKILL.md)。
 
 ## Student-facing Output
 

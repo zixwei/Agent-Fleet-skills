@@ -1,6 +1,6 @@
 # `confusion-tracker` — `zh` 学生侧文案包
 
-> 本文件是学生可见文案的 `zh` 语言包；行为逻辑在 [skills/confusion-tracker/SKILL.md](../../../skills/confusion-tracker/SKILL.md)（控制层，单一事实源）。
+> 本文件是学生可见文案的 `zh` 语言包；行为逻辑在 [skills/confusion-tracker/SKILL.md](../../confusion-tracker/SKILL.md)（控制层，单一事实源）。
 
 进度文件里的表格格式（学生侧中文，序号按已有记录递增）：
 

@@ -1,6 +1,6 @@
 # exam-tutor — zh 学生侧文案包
 
-> 这里只放文案；行为见 [skills/exam-tutor/SKILL.md](../../../skills/exam-tutor/SKILL.md)。
+> 这里只放文案；行为见 [skills/exam-tutor/SKILL.md](../../exam-tutor/SKILL.md)。
 
 ## Student-facing Output
 

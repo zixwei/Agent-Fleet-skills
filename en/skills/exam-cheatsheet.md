@@ -1,6 +1,6 @@
 # exam-cheatsheet — en student-facing pack
 
-> Wording only; [skills/exam-cheatsheet/SKILL.md](../../../skills/exam-cheatsheet/SKILL.md) owns behavior.
+> Wording only; [skills/exam-cheatsheet/SKILL.md](../../exam-cheatsheet/SKILL.md) owns behavior.
 
 Repeat four sections per chapter:
 

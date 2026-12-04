@@ -1,5 +1,5 @@
 # exam-review — zh 学生侧文案包
-> 本文件是学生可见文案的 zh 语言包；行为逻辑在 [skills/exam-review/SKILL.md](../../../skills/exam-review/SKILL.md)（控制层，单一事实源）。
+> 本文件是学生可见文案的 zh 语言包；行为逻辑在 [skills/exam-review/SKILL.md](../../exam-review/SKILL.md)（控制层，单一事实源）。
 
 ## Student-facing Output
 - **错题重做**：这道你上次错在「……」。同一道题再做一遍——这次盯住 ……。做对了我就把它从错题本划掉（标「已订正」）。

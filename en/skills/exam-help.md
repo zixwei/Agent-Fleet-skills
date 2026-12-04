@@ -1,6 +1,6 @@
 # exam-help — en student-facing pack
 
-> Wording only. Behavior lives in [skills/exam-help/SKILL.md](../../../skills/exam-help/SKILL.md).
+> Wording only. Behavior lives in [skills/exam-help/SKILL.md](../../exam-help/SKILL.md).
 
 ## Student-facing Output
 

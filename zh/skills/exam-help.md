@@ -1,6 +1,6 @@
 # exam-help — zh 学生侧文案包
 
-> 这里只放文案；行为见 [skills/exam-help/SKILL.md](../../../skills/exam-help/SKILL.md)。
+> 这里只放文案；行为见 [skills/exam-help/SKILL.md](../../exam-help/SKILL.md)。
 
 ## Student-facing Output
 
