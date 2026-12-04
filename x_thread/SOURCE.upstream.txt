@@ -1,0 +1,4 @@
+source: https://github.com/nyanshiba/muse-tan
+commit: 107e7016dc45d61e1d946a63487d694bd42ea4be
+path: workspace/custom-connectors/custom.x_thread
+staged: 2026-12-03 21:51 EST
