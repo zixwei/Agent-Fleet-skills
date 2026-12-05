@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, WebSearch, mcp__codex-ima
 
 # Paper Illustration Image2
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -86,7 +86,7 @@ and a **local Codex app-server MCP bridge** as the raster renderer.
 - **TEXT_LANGUAGE = `English`** — Default figure text language unless the user requests otherwise
 - **NATIVE_IMAGE_REQUIREMENT = `strict`** — Accept only native `imageGeneration` output; reject shell/Python fallbacks
 - **IMAGE2_HELPER** — canonical name `paper_illustration_image2.py`, resolved
-  per [`shared-references/integration-contract.md`](shared-references/integration-contract.md) §2
+  per [`../shared-references/integration-contract.md`](../shared-references/integration-contract.md) §2
   (Policy A — skill-local gate). Phase 3.2 (Arch C) moved the canonical
   implementation into `skills/paper-illustration-image2/scripts/`;
   `tools/paper_illustration_image2.py` remains as an `os.execv` shim so

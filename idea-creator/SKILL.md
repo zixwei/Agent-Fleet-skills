@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Grep, Glob, WebSearch, WebFetch, Agent(aris
 
 # Research Idea Creator
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -35,7 +35,7 @@ not pass a selected MCP reviewer model into a native generation call.
 - **MAX_PILOT_IDEAS = 3** — Pilot at most 3 ideas in parallel. Additional ideas are validated on paper only.
 - **MAX_TOTAL_GPU_HOURS = 8** — Total GPU budget for all pilots combined.
 - **REVIEWER_MODEL = `gpt-6-astra`** — Default for `backend=codex`; generation keeps its existing model. Review models come from the selected route. For manual review, require a recognized actual reviewer model different from the actual executor family; never infer the executor family from the Claude Code host.
-- **REVIEWER_BACKEND = `codex`** — Default: Codex MCP (xhigh). Override with `— reviewer: oracle-pro` for Oracle MCP, or `— reviewer: manual` for Manual Review MCP. If manual-review MCP is unavailable, stop and print the install command; do not fall back to Codex. See `shared-references/reviewer-routing.md`.
+- **REVIEWER_BACKEND = `codex`** — Default: Codex MCP (xhigh). Override with `— reviewer: oracle-pro` for Oracle MCP, or `— reviewer: manual` for Manual Review MCP. If manual-review MCP is unavailable, stop and print the install command; do not fall back to Codex. See `../shared-references/reviewer-routing.md`.
 - **OUTPUT_DIR = `idea-stage/`** — All idea-stage outputs go here. Create the directory if it doesn't exist.
 
 > 💡 Override via argument, e.g., `/idea-creator "topic" — pilot budget: 4h per idea, 20h total`.
@@ -171,7 +171,7 @@ Apply this fail-closed flow:
 
 This read-side gate covers only `query_pack.md`; fetched WebSearch/WebFetch
 content still follows the separate hygiene limits documented in
-[`injection-hygiene.md`](shared-references/injection-hygiene.md).
+[`injection-hygiene.md`](../shared-references/injection-hygiene.md).
 
 ### Phase 1: Landscape Survey (5-10 min)
 
@@ -205,9 +205,9 @@ surface more candidate ideas. This skill fans out *candidate generation*
 across analytic **lenses**, then funnels every candidate through the single
 Phase-4 cross-model jury. Fan-out widens the jury's input; it never makes the
 accept/reject decision. This follows
-[`shared-references/fan-out-pattern.md`](shared-references/fan-out-pattern.md);
+[`../shared-references/fan-out-pattern.md`](../shared-references/fan-out-pattern.md);
 the verdict stays cross-model per
-[`shared-references/acceptance-gate.md`](shared-references/acceptance-gate.md)
+[`../shared-references/acceptance-gate.md`](../shared-references/acceptance-gate.md)
 (idea novelty/quality is a Type-B verdict — same-family generation is fine,
 same-family *acquittal* is not).
 
@@ -241,7 +241,7 @@ but the final list must fit `max_shards: 8`.
 > subagents do not inherit this skill body.
 
 **Per-shard output** (the generation-fan-out schema from
-[`fan-out-pattern.md`](shared-references/fan-out-pattern.md)):
+[`fan-out-pattern.md`](../shared-references/fan-out-pattern.md)):
 ```json
 {"shard_id": "<lens id>", "assigned_unit_ids": ["<lens id>"],
  "covered_unit_ids": ["<lens id>"], "status": "completed",
@@ -352,10 +352,10 @@ Bundle contents:
 
 > **This phase does NOT judge idea quality, novelty, or impact.** Those are
 > Type-B verdicts reserved for the Phase-4 cross-model jury (see
-> [`shared-references/acceptance-gate.md`](shared-references/acceptance-gate.md)).
+> [`../shared-references/acceptance-gate.md`](../shared-references/acceptance-gate.md)).
 > Eliminating ideas here on a same-family novelty or impact call would
 > pre-filter the jury's input with same-family quality judgment — exactly
-> what [`fan-out-pattern.md`](shared-references/fan-out-pattern.md) forbids.
+> what [`fan-out-pattern.md`](../shared-references/fan-out-pattern.md) forbids.
 > Phase 3 only (a) finishes the mechanical dedup from the fan-out merge and
 > (b) drops ideas that are **objectively** out of budget. Everything else
 > passes through **annotated, not eliminated** — the jury decides.
@@ -564,10 +564,10 @@ elif research-wiki/ exists AND [ -z "$WIKI_SCRIPT" ]:
 ## Output Protocols
 
 > Follow these shared protocols for all output files:
-> - **[Output Composition Protocol](shared-references/output-composition.md)** — see composed-mode note below
-> - **[Output Versioning Protocol](shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
-> - **[Output Manifest Protocol](shared-references/output-manifest.md)** — maintain `MANIFEST.md` only above the 15-artifact threshold (not "log every output")
-> - **[Output Language Protocol](shared-references/output-language.md)** — respect the project's language setting
+> - **[Output Composition Protocol](../shared-references/output-composition.md)** — see composed-mode note below
+> - **[Output Versioning Protocol](../shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
+> - **[Output Manifest Protocol](../shared-references/output-manifest.md)** — maintain `MANIFEST.md` only above the 15-artifact threshold (not "log every output")
+> - **[Output Language Protocol](../shared-references/output-language.md)** — respect the project's language setting
 
 > **Composed mode** — if invoked with `— composed: <canonical-report-path>` (e.g.
 > `/idea-discovery` passes `— composed: idea-stage/IDEA_REPORT.md`), that report is the
@@ -579,7 +579,7 @@ elif research-wiki/ exists AND [ -z "$WIKI_SCRIPT" ]:
 > path. **Default (no `— composed:` directive): standalone — write `IDEA_REPORT.md` and
 > any other documented files as normal.** Never infer composed mode from a report file
 > merely existing. Full rules:
-> [`shared-references/output-composition.md`](shared-references/output-composition.md).
+> [`../shared-references/output-composition.md`](../shared-references/output-composition.md).
 
 ## Key Rules
 
@@ -593,7 +593,7 @@ elif research-wiki/ exists AND [ -z "$WIKI_SCRIPT" ]:
 - "Apply X to Y" is legitimate when Y can reveal a non-obvious interaction, failure mode, or finding — judge the revelation, not the template.
 - Include eliminated ideas in the report — they save future time by documenting dead ends.
 - **If the user's direction is broad (e.g., "NLP"), use Phase 1 to derive 2-3 concrete frames and generate across them — ask the user only when a missing constraint would materially change the pilot slate.** A good direction is 1-2 sentences specifying the problem, domain, and constraint — e.g., "factorized gap in discrete diffusion LMs" or "sample efficiency of offline RL with image observations". Without sufficient specificity, generated ideas will be too vague to run experiments on.
-- **Anti-hallucination for cited papers.** When the landscape survey or novelty justification cites specific papers, every cited paper must pass pre-search verification (`verify_papers.py`, canonical name resolved per [`shared-references/integration-contract.md`](shared-references/integration-contract.md) §2; 3-layer arXiv / CrossRef / S2 fallback inside the helper itself). Policy D1 (primary + degraded-output fallback): if the helper is unresolved **or** its invocation fails, mark candidates `[UNVERIFIED]` and continue rather than dropping or guessing. Never fabricate arXiv IDs, DOIs, or titles from memory. Full protocol in [`shared-references/citation-discipline.md`](shared-references/citation-discipline.md) § Pre-Search Verification Protocol.
+- **Anti-hallucination for cited papers.** When the landscape survey or novelty justification cites specific papers, every cited paper must pass pre-search verification (`verify_papers.py`, canonical name resolved per [`../shared-references/integration-contract.md`](../shared-references/integration-contract.md) §2; 3-layer arXiv / CrossRef / S2 fallback inside the helper itself). Policy D1 (primary + degraded-output fallback): if the helper is unresolved **or** its invocation fails, mark candidates `[UNVERIFIED]` and continue rather than dropping or guessing. Never fabricate arXiv IDs, DOIs, or titles from memory. Full protocol in [`../shared-references/citation-discipline.md`](../shared-references/citation-discipline.md) § Pre-Search Verification Protocol.
 
 ## Composing with Other Skills
 
@@ -609,4 +609,4 @@ implement                     → write code
 
 ## Review Tracing
 
-After each reviewer call (`mcp__codex__codex`, `mcp__codex__codex-reply`, `mcp__manual_review__review`, or `mcp__manual_review__review_reply`), save the trace following `shared-references/review-tracing.md` (Policy C — forensic; never silently skip). Use `save_trace.sh` (resolved per the chain in `shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).
+After each reviewer call (`mcp__codex__codex`, `mcp__codex__codex-reply`, `mcp__manual_review__review`, or `mcp__manual_review__review_reply`), save the trace following `../shared-references/review-tracing.md` (Policy C — forensic; never silently skip). Use `save_trace.sh` (resolved per the chain in `../shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).

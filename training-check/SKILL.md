@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit, mcp__codex__codex, mcp__c
 
 # Training Check
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -23,7 +23,7 @@ Periodically read WandB metrics during training to catch problems early. Do not 
 > ⏱ This skill is **correctly** cron-wired (see below): it polls
 > machine-checkable training health (NaN / divergence / idle GPU) — the additive
 > external-wait shape in
-> [`shared-references/external-cadence.md`](shared-references/external-cadence.md).
+> [`../shared-references/external-cadence.md`](../shared-references/external-cadence.md).
 > The occasional Codex call for an ambiguous metric is a **one-shot** check per
 > tick, not a multi-round verdict loop, so it stays additive — it never grows
 > into a wrapped verdict skill.

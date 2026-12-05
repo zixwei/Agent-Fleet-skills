@@ -13,7 +13,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
 > machine-checkable metric** (Type-A), so its self-termination is safe
 > same-model — the reason not to wrap it is **scheduler duplication**, not the
 > verdict fence. See
-> [`shared-references/external-cadence.md`](shared-references/external-cadence.md).
+> [`../shared-references/external-cadence.md`](../shared-references/external-cadence.md).
 
 Autonomously explore a design space: run → analyze → pick next parameters → repeat, until the objective is met or timeout is reached. Designed for computer architecture and EDA problems.
 
@@ -270,7 +270,7 @@ If the context window compacts mid-run, the loop recovers from `DSE_STATE.json` 
 - If the same crash repeats 3 times with different configs, the harness code itself is
   the suspect — **discard and reimplement the run/parse script cleanly from the spec**
   (a peer move to another patch; delete only the script, never `dse_log.csv` /
-  `dse_results/`; see `shared-references/external-cadence.md` § *Let a broken attempt
+  `dse_results/`; see `../shared-references/external-cadence.md` § *Let a broken attempt
   restart, not just patch*). **Before resuming the sweep, re-validate metric
   comparability**: re-parse one COMPLETED iteration's raw output from
   `dse_results/outputs/iter_N/` with the new parser and confirm it reproduces that row of

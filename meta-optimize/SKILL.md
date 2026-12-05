@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, mcp__codex__codex, mcp__codex__codex-r
 
 # Meta-Optimize: Outer-Loop Harness Optimization for ARIS
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -53,7 +53,7 @@ this loop apply its own patch (the self-acquittal failure mode):
   follow-up before this producer goes load-bearing. Its legitimate Bash writes go only to
   `.aris/meta/`.
 
-See [`shared-references/acceptance-gate.md`](shared-references/acceptance-gate.md):
+See [`../shared-references/acceptance-gate.md`](../shared-references/acceptance-gate.md):
 a loop can DRIVE (propose, review) same-model, but the ACQUITTAL that lands a change
 must be cross-model (Step 4 jury) **and** the landing must be a separate human-gated
 act (`/meta-apply`).
@@ -255,7 +255,7 @@ For each optimization target, generate a concrete diff:
 - Patches must be minimal — change only what the data supports
 - Never change artifact schemas or MCP bridge config in v1
 - Never change behavior that would break existing user workflows
-- **Anti-self-poisoning screen** (see [`shared-references/capture-antipatterns.md`](shared-references/capture-antipatterns.md)):
+- **Anti-self-poisoning screen** (see [`../shared-references/capture-antipatterns.md`](../shared-references/capture-antipatterns.md)):
   run a proposed patch's rationale through `tools/capture_filter.py` (resolve via
   the canonical chain). NEVER propose a change that encodes a **negative
   tool-capability claim** ("codex can't…", "gemini is broken") or a **one-off /
@@ -441,10 +441,10 @@ Inspired by [Meta-Harness](https://arxiv.org/abs/2603.28052) (Lee et al., 2026) 
 ## Output Protocols
 
 > Follow these shared protocols for all output files:
-> - **[Output Versioning Protocol](shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
-> - **[Output Manifest Protocol](shared-references/output-manifest.md)** — log every output to MANIFEST.md
-> - **[Output Language Protocol](shared-references/output-language.md)** — respect the project's language setting
+> - **[Output Versioning Protocol](../shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
+> - **[Output Manifest Protocol](../shared-references/output-manifest.md)** — maintain `MANIFEST.md` only above the 15-artifact threshold (not "log every output")
+> - **[Output Language Protocol](../shared-references/output-language.md)** — respect the project's language setting
 
 ## Review Tracing
 
-After each `mcp__codex__codex` or `mcp__codex__codex-reply` reviewer call, save the trace following `shared-references/review-tracing.md` (Policy C — forensic; never silently skip). Use `save_trace.sh` (resolved per the chain in `shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).
+After each `mcp__codex__codex` or `mcp__codex__codex-reply` reviewer call, save the trace following `../shared-references/review-tracing.md` (Policy C — forensic; never silently skip). Use `save_trace.sh` (resolved per the chain in `../shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).

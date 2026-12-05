@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, Skil
 
 # Workflow 1: Idea Discovery Pipeline
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -298,7 +298,7 @@ then end the turn.
   tried — enforced direction diversity; when an overnight heartbeat drives the run,
   record each chosen direction via `iteration_log.py note ... --direction "<frame>"`
   so later ticks can reject near-duplicates (see
-  [`shared-references/external-cadence.md`](shared-references/external-cadence.md) →
+  [`../shared-references/external-cadence.md`](../shared-references/external-cadence.md) →
   Stall detection & forced structural pivot). Repeat until the user selects at least 1 idea.
 - **User wants to adjust scope** → go back to Phase 1 with refined direction.
 
@@ -465,15 +465,15 @@ reloads the ACTIVE idea from this contract instead of the full idea pool.
 ## Output Protocols
 
 > Follow these shared protocols for all output files:
-> - **[Output Composition Protocol](shared-references/output-composition.md)** — ONE canonical deliverable per pipeline; fold sub-skill findings in, don't scatter overlapping `.md` files
-> - **[Output Versioning Protocol](shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
-> - **[Output Manifest Protocol](shared-references/output-manifest.md)** — maintain `MANIFEST.md` only above the 15-artifact threshold (not "log every output")
-> - **[Output Language Protocol](shared-references/output-language.md)** — respect the project's language setting
+> - **[Output Composition Protocol](../shared-references/output-composition.md)** — ONE canonical deliverable per pipeline; fold sub-skill findings in, don't scatter overlapping `.md` files
+> - **[Output Versioning Protocol](../shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
+> - **[Output Manifest Protocol](../shared-references/output-manifest.md)** — maintain `MANIFEST.md` only above the 15-artifact threshold (not "log every output")
+> - **[Output Language Protocol](../shared-references/output-language.md)** — respect the project's language setting
 
 ### Output hygiene — ONE canonical doc, no duplicate MDs (REQUIRED)
 
 This pipeline runs its sub-skills in **composed mode** (see
-[`output-composition.md`](shared-references/output-composition.md)): it owns a single
+[`output-composition.md`](../shared-references/output-composition.md)): it owns a single
 canonical deliverable and folds every sub-skill's findings into it rather than letting
 each emit its own overlapping file. Concretely, for this workflow:
 
@@ -489,7 +489,7 @@ each emit its own overlapping file. Concretely, for this workflow:
    `EXPERIMENT_PLAN.md` / `EXPERIMENT_TRACKER.md`). Do NOT also restate them as separate
    files under `idea-stage/`; the report **links** to them, it does not copy them.
 4. **No `MANIFEST.md`** for a handful of files — only above the 15-artifact threshold in
-   [`output-manifest.md`](shared-references/output-manifest.md).
+   [`output-manifest.md`](../shared-references/output-manifest.md).
 5. **Pilot scratch is disposable:** keep the pilot script (reusable) + one results file
    (`pilot_results.jsonl` or a small summary). Delete launcher logs, smoke files, and
    redundant `*_summary.json` once the numbers are in the report.

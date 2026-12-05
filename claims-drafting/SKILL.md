@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, mcp_
 
 # Claims Drafting: The Core Patent Skill
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -40,10 +40,10 @@ This is the most critical skill in the patent pipeline. Claims define the legal 
 
 ## Shared References
 
-Load `shared-references/patent-writing-principles.md` for claim drafting principles, antecedent basis rules, and common pitfalls.
-Load `shared-references/patent-format-cn.md` for CN claim format (其特征在于).
-Load `shared-references/patent-format-us.md` for US claim format (comprising, means-plus-function).
-Load `shared-references/patent-format-ep.md` for EP two-part form (characterised in that).
+Load `../shared-references/patent-writing-principles.md` for claim drafting principles, antecedent basis rules, and common pitfalls.
+Load `../shared-references/patent-format-cn.md` for CN claim format (其特征在于).
+Load `../shared-references/patent-format-us.md` for US claim format (comprising, means-plus-function).
+Load `../shared-references/patent-format-ep.md` for EP two-part form (characterised in that).
 
 ## Workflow
 

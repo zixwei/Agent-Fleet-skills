@@ -22,7 +22,7 @@ Read the project's `CLAUDE.md` to determine the experiment environment:
 
 **Modal detection:** If `CLAUDE.md` has `gpu: modal` or a `## Modal` section, the entire deployment is handled by `/serverless-modal`. Jump to **Step 4: Deploy (Modal)** — Steps 2-3 are not needed (Modal handles code sync and GPU allocation automatically).
 
-**Environment contract** (`shared-references/compute-env-contract.md`): read
+**Environment contract** (`../shared-references/compute-env-contract.md`): read
 existing server notes or the provider's ledger before preparing the environment.
 Reuse the user's confirmed conda/venv and working command; a missing ARIS ledger
 does not require rebuilding. If no relevant validation exists, run one small,
@@ -126,7 +126,7 @@ rsync -avz -e "ssh -p <PORT>" \
 ```
 
 Install dependencies per the env contract (ordered phases — pins first, one
-`pip install` per phase; see `shared-references/compute-env-contract.md`):
+`pip install` per phase; see `../shared-references/compute-env-contract.md`):
 ```bash
 ssh -p <PORT> root@<HOST> "pip install -q torch==<pinned>"       # phase 1: pins
 ssh -p <PORT> root@<HOST> "pip install -q <remaining packages>"  # phase 2+

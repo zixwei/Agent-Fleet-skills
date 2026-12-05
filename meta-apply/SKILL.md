@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, mcp__codex__codex, mcp__c
 
 # Meta-Apply: the privileged landing gate for self-modification patches
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -48,10 +48,10 @@ never silently apply:
    or `all`); default to applying nothing.
 2. **Fresh cross-model jury PASS, obtained now.** Run `mcp__codex__codex` (fresh thread,
    NOT codex-reply; `model: gpt-6-astra`, `config: {"model_reasoning_effort": "ultra"}`, `sandbox: read-only`,
-   paths-only per [`reviewer-independence.md`](shared-references/reviewer-independence.md))
+   paths-only per [`reviewer-independence.md`](../shared-references/reviewer-independence.md))
    on the staged `.diff` + its target. Ask: *does this change improve the harness without
    regressions; PASS or KILL + one-line reason.* Include the scope-limits block from
-   [`review-scope-limits.md`](shared-references/review-scope-limits.md) in that prompt:
+   [`review-scope-limits.md`](../shared-references/review-scope-limits.md) in that prompt:
    this jury judges ARIS's own mechanism, so an over-defensive KILL permanently blocks a
    good patch. Note the block bans *proposing new* hash binding — it is not a reason to
    KILL a patch that touches the existing provenance stamp. **KILL ⇒ refuse.** The human
@@ -73,7 +73,7 @@ echo "Staged:"; cat "$PENDING/manifest.jsonl"
 ```
 
 Resolve `provenance.py` via the 4-layer chain in
-[`integration-contract.md`](shared-references/integration-contract.md) §2
+[`integration-contract.md`](../shared-references/integration-contract.md) §2
 (`.aris/tools/` → `tools/` → `$ARIS_REPO/tools/` → `$ARIS_REPO/tools/` via
 `~/.aris/repo`).
 
@@ -147,6 +147,6 @@ auto-curator reads it as evidence):
 ## Review Tracing
 
 Save each landing-jury codex call's trace per
-[`review-tracing.md`](shared-references/review-tracing.md) to
+[`review-tracing.md`](../shared-references/review-tracing.md) to
 `.aris/traces/meta-apply/<date>_run<NN>/` — the acquittal that landed a corpus change must
 be forensically recoverable.

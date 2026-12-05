@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, mcp__codex__codex, mcp__antigravity__
 
 # /interview-cheatsheet — long-form Chinese ML/LLM interview prep
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.

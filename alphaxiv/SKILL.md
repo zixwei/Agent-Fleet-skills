@@ -153,7 +153,7 @@ fi
 
 The helper handles metadata fetch, slug, dedup, page creation, index
 rebuild, and log append — **do not handwrite `papers/<slug>.md`**. See
-[`shared-references/integration-contract.md`](shared-references/integration-contract.md).
+[`../shared-references/integration-contract.md`](../shared-references/integration-contract.md).
 If wiki was not present at read time (or the helper was unreachable),
 the user can backfill via
 `python3 "$WIKI_SCRIPT" sync research-wiki/ --arxiv-ids <id>` after

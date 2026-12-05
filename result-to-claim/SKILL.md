@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit, mcp__codex__codex, mcp__c
 
 # Result-to-Claim Gate
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -24,7 +24,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit, mcp__codex__codex, mcp__c
 > when the *results* change, not when the clock ticks). What you actually want
 > to schedule is the *external wait that precedes it* — experiments done → then
 > run this gate **once**. See
-> [`shared-references/external-cadence.md`](shared-references/external-cadence.md).
+> [`../shared-references/external-cadence.md`](../shared-references/external-cadence.md).
 
 Experiments produce numbers; this gate decides what those numbers *mean*. Collect results from available sources, get a Codex judgment, then auto-route based on the verdict.
 
@@ -58,7 +58,7 @@ Assemble the key information:
 
 For every claim that cites a specific number + a source file, verify the evidence
 *exists* mechanically — no model call — to catch **hallucinated evidence** before
-the jury runs (see [`shared-references/evidence-precheck.md`](shared-references/evidence-precheck.md)).
+the jury runs (see [`../shared-references/evidence-precheck.md`](../shared-references/evidence-precheck.md)).
 
 **1. Build the claims list.** From the cited numbers and their result files, write
 `[{"id", "value", "source"}, ...]` to `.aris/claims.json` (`source` is the result
@@ -206,7 +206,7 @@ else:
     (this does NOT block anything — pipeline continues normally)
 ```
 
-See `shared-references/experiment-integrity.md` for the full integrity protocol.
+See `../shared-references/experiment-integrity.md` for the full integrity protocol.
 
 ### Step 4: Route Based on Verdict
 
@@ -238,7 +238,7 @@ See `shared-references/experiment-integrity.md` for the full integrity protocol.
 
 If `research-wiki/` exists, resolve `$WIKI_SCRIPT` per the canonical
 chain documented in
-[`shared-references/wiki-helper-resolution.md`](shared-references/wiki-helper-resolution.md)
+[`../shared-references/wiki-helper-resolution.md`](../shared-references/wiki-helper-resolution.md)
 (Variant B — warn-and-skip for caller skills). The verdict / idea-outcome
 page edits below run on raw markdown and don't need the helper, but edges,
 query-pack rebuild, and the log line do. **This skill never edits a claim's
@@ -316,9 +316,9 @@ if research-wiki/ exists:
 - Do not inflate claims beyond what the data supports. If Codex says "partial", do not round up to "yes".
 - A single positive result on one dataset does not support a general claim. Be honest about scope.
 - If `confidence` is low, treat the judgment as inconclusive and add experiments rather than committing to a claim.
-- **Fail closed if the reviewer is unavailable.** If the Codex call fails, first walk the capability fallback chain in `shared-references/reviewer-routing.md` (`gpt-6-astra`+`ultra` → `gpt-6-astra`+`xhigh`, then the model capability fallbacks with `gpt-6.1-sol`+`xhigh` first, capability errors only). If no allowed pair succeeds: write `CLAIMS_FROM_RESULTS.md` containing ONLY the first line `verdict: REVIEW_UNAVAILABLE` (a machine-checkable gate for pipeline callers), record the same in findings.md, and STOP — CC never substitutes its own claim judgment (a loop can drive, never acquit; `acceptance-gate.md`). Downstream steps (wiki `add_experiment` edges, ablation-planner, paper claims) must not consume a run without a Codex verdict. Exception: the deterministic evidence pre-check (Step 1.5) may still terminally mark a claim `claim_supported: no` for hallucinated evidence — a deterministic rejection needs no reviewer; only SUPPORTIVE or ambiguous outcomes require one.
+- **Fail closed if the reviewer is unavailable.** If the Codex call fails, first walk the capability fallback chain in `../shared-references/reviewer-routing.md` (`gpt-6-astra`+`ultra` → `gpt-6-astra`+`xhigh`, then the model capability fallbacks with `gpt-6.1-sol`+`xhigh` first, capability errors only). If no allowed pair succeeds: write `CLAIMS_FROM_RESULTS.md` containing ONLY the first line `verdict: REVIEW_UNAVAILABLE` (a machine-checkable gate for pipeline callers), record the same in findings.md, and STOP — CC never substitutes its own claim judgment (a loop can drive, never acquit; `acceptance-gate.md`). Downstream steps (wiki `add_experiment` edges, ablation-planner, paper claims) must not consume a run without a Codex verdict. Exception: the deterministic evidence pre-check (Step 1.5) may still terminally mark a claim `claim_supported: no` for hallucinated evidence — a deterministic rejection needs no reviewer; only SUPPORTIVE or ambiguous outcomes require one.
 - Always record the verdict and reasoning in findings.md, regardless of outcome.
 
 ## Review Tracing
 
-After each `mcp__codex__codex` or `mcp__codex__codex-reply` reviewer call, save the trace following `shared-references/review-tracing.md` (Policy C — forensic; never silently skip). Use `save_trace.sh` (resolved per the chain in `shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).
+After each `mcp__codex__codex` or `mcp__codex__codex-reply` reviewer call, save the trace following `../shared-references/review-tracing.md` (Policy C — forensic; never silently skip). Use `save_trace.sh` (resolved per the chain in `../shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).

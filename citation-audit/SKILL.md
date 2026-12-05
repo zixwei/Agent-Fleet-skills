@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Edit, Write, mcp__codex__codex, WebSea
 
 # Citation Audit
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -23,7 +23,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Edit, Write, mcp__codex__codex, WebSea
 > on a timer adds no new signal (it changes only when the *bibliography*
 > changes). Schedule the *external wait that precedes it* — bibliography
 > finalized → then audit **once**. See
-> [`shared-references/external-cadence.md`](shared-references/external-cadence.md).
+> [`../shared-references/external-cadence.md`](../shared-references/external-cadence.md).
 
 Verify every `\cite{...}` in a paper against three independent layers:
 
@@ -319,7 +319,7 @@ Together: code → result → numerical claim → cited claim. Each layer has cr
 
 ## Review Tracing
 
-After each `mcp__codex__codex` reviewer call, save the trace following `shared-references/review-tracing.md` (Policy C — forensic; never silently skip). Use `save_trace.sh` (resolved per the chain in `shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/citation-audit/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).
+After each `mcp__codex__codex` reviewer call, save the trace following `../shared-references/review-tracing.md` (Policy C — forensic; never silently skip). Use `save_trace.sh` (resolved per the chain in `../shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/citation-audit/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).
 
 ## Output Contract
 
@@ -420,7 +420,7 @@ usage emits verdict `NOT_APPLICABLE`; silent skip is forbidden.
 `paper-writing` Phase 6 and `verify_paper_audits.sh` both rely on
 this artifact existing at a predictable path.
 
-The artifact conforms to the schema in `shared-references/assurance-contract.md`:
+The artifact conforms to the schema in `../shared-references/assurance-contract.md`:
 
 ```json
 {
@@ -500,7 +500,7 @@ The `--uncited` flag does **not** appear in this table: uncited entries are advi
 Every invocation uses a fresh `mcp__codex__codex` thread. Never
 `codex-reply`. Do not accept prior audit outputs (PROOF_AUDIT,
 PAPER_CLAIM_AUDIT, EXPERIMENT_LOG) as input — the fresh thread preserves
-reviewer independence per `shared-references/reviewer-independence.md`.
+reviewer independence per `../shared-references/reviewer-independence.md`.
 
 This skill never blocks by itself; `paper-writing` Phase 6 plus the
 verifier decide whether the verdict blocks finalization based on the
@@ -511,5 +511,5 @@ verifier decide whether the verdict blocks finalization based on the
 - `/paper-claim-audit` — sibling skill for numerical claim verification
 - `/experiment-audit` — sibling skill for evaluation code integrity
 - `/result-to-claim` — claim verdict assignment from results
-- `shared-references/citation-discipline.md` — protocol document for citation hygiene
-- `shared-references/reviewer-independence.md` — cross-model review constraints
+- `../shared-references/citation-discipline.md` — protocol document for citation hygiene
+- `../shared-references/reviewer-independence.md` — cross-model review constraints

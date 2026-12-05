@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, WebFetch, WebSearch, AskU
 
 # Paper Poster (HTML): measurement-gated poster generation
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -204,7 +204,7 @@ pdftoppm -r 100 poster_html/poster_preview.pdf poster_html/review_full -png -f 1
 # plus 2-4 region crops at higher res (header / one column / equations) via PIL
 ```
 
-**Calibrate first** (`shared-references/taste-calibration.md`): if
+**Calibrate first** (`../shared-references/taste-calibration.md`): if
 **human-curated** `references/good/` + `references/bad/` exist under this skill
 dir (or the project supplies its own pair), score those 3+3 reference posters
 on the axes below BEFORE the target, anchoring the scale. Never select, search
@@ -309,7 +309,7 @@ phase; enables compact-recovery resume.
 
 ## Review tracing
 
-Save every codex reviewer call's trace per `shared-references/review-tracing.md` to
+Save every codex reviewer call's trace per `../shared-references/review-tracing.md` to
 `.aris/traces/paper-poster-html/<date>_run<NN>/` (audit + final threads, raw responses).
 
 ## Output contract

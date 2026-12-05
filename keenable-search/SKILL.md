@@ -25,7 +25,7 @@ Use Keenable when you need results beyond academic databases (blogs, docs, proje
 ## Constants
 
 - **KEENABLE_FETCHER**: canonical name `keenable_search.py`, resolved per
-  [`shared-references/integration-contract.md`](shared-references/integration-contract.md) §2
+  [`../shared-references/integration-contract.md`](../shared-references/integration-contract.md) §2
   (Policy D1: standalone `/keenable-search` has no documented fallback,
   so an unresolved helper terminates with an explicit error).
 - **MAX_RESULTS = 10**: Default number of results to return (1-50).
@@ -66,7 +66,7 @@ Parse `$ARGUMENTS` for:
 ### Step 2: Locate Script
 
 Resolve `$KEENABLE_FETCHER` via the canonical strict-safe chain (see
-[`shared-references/integration-contract.md`](shared-references/integration-contract.md) §2).
+[`../shared-references/integration-contract.md`](../shared-references/integration-contract.md) §2).
 Policy D1 cascade: there is no native inline fallback for Keenable
 (the request logic lives in the fetcher), so an unresolved helper means
 the SKILL cannot produce its primary output; fail with explicit remediation.

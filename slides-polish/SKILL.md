@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, mcp__codex__codex, mcp__a
 
 # Slides Polish: Per-Page Codex Review + Targeted Layout Fixes
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -47,9 +47,9 @@ manually) — do not run `/slides-polish` for that.
 
 ## Constants
 
-- **REVIEWER_MODEL = `gpt-6-astra`** — Codex MCP model for per-page review. xhigh reasoning is non-negotiable (see `shared-references/effort-contract.md`). If the account has no `gpt-6-astra` access, follow the canonical capability fallback chain in `shared-references/reviewer-routing.md` (the model fallbacks start with `gpt-6.1-sol`+`xhigh`; `gpt-5.4` only as an explicit user override).
+- **REVIEWER_MODEL = `gpt-6-astra`** — Codex MCP model for per-page review. xhigh reasoning is non-negotiable (see `../shared-references/effort-contract.md`). If the account has no `gpt-6-astra` access, follow the canonical capability fallback chain in `../shared-references/reviewer-routing.md` (the model fallbacks start with `gpt-6.1-sol`+`xhigh`; `gpt-5.4` only as an explicit user override).
 - **REVIEWER_REASONING = `xhigh`** — Hard invariant; the effort knob does **not** change this.
-- **CONTEXT_POLICY = `fresh`** — Each per-page review uses a **fresh** Codex thread (`mcp__codex__codex`, never `codex-reply`). See `shared-references/reviewer-independence.md`. This prevents the reviewer from anchoring on prior fixes.
+- **CONTEXT_POLICY = `fresh`** — Each per-page review uses a **fresh** Codex thread (`mcp__codex__codex`, never `codex-reply`). See `../shared-references/reviewer-independence.md`. This prevents the reviewer from anchoring on prior fixes.
 - **REFERENCE_VISUAL** — Path to a PDF the user wants the polished deck to **align with** in visual weight (typography proportion, color discipline, callout density). Required input. If polishing PPTX only, the **Beamer compile of the same talk** is the ideal reference. If no reference exists yet, ask the user; do not silently default to "Why-RF" or any preset.
 - **STYLE_PRESET = `generic`** — Default style anchor. Other options: `why-rf` (academic-minimalist, derived from a 2025 academic talk), `neurips`, `icml`, `iclr`, `cvpr`. Presets influence color discipline + element library; the **reference PDF is the visual ground truth**, not the preset.
 - **PPTX_SCALE_HINT = `1.6×`** — Heuristic multiplier from Beamer point sizes to PPTX point sizes for matched visual weight on 13.33"×7.5" PowerPoint at 16:9. Range 1.5-1.8×. The actual scale is **always** validated by visual review, never blindly applied.
@@ -114,7 +114,7 @@ Discovered automatically from `$ARGUMENTS` and the project directory:
 The skill keeps a self-contained cache under
 `.aris/slides-polish/<deck-stem>/`. Per-call Codex traces also follow the
 shared convention `.aris/traces/slides-polish/<date>_runNN/` per
-`shared-references/review-tracing.md`. Resumable across sessions if
+`../shared-references/review-tracing.md`. Resumable across sessions if
 `POLISH_STATE.json` exists with `"status": "in_progress"` and is < 24h old.
 
 Note: existing skills like `/paper-slides` may use a co-located state file
@@ -416,7 +416,7 @@ the inspector's bbox primitives.
 - **Anonymity placeholder discipline**: ALL placeholders for under-review
   work must use generic phrasing (e.g., "Withheld for anonymous review",
   "[anonymized]"). NEVER infer or fill in real titles, counts, or URLs.
-  See `shared-references/experiment-integrity.md`.
+  See `../shared-references/experiment-integrity.md`.
 
 ### Phase 4: Verification + Re-Triage
 
@@ -497,7 +497,7 @@ unchanged.
 
 ## Effort Levels
 
-See `shared-references/effort-contract.md` for the full contract.
+See `../shared-references/effort-contract.md` for the full contract.
 
 | `effort` | Behavior |
 |---|---|
@@ -526,7 +526,7 @@ These are non-negotiable:
 ## Review Tracing
 
 After each per-page Codex call, save the trace following
-`shared-references/review-tracing.md`. Per-call file under
+`../shared-references/review-tracing.md`. Per-call file under
 `.aris/slides-polish/<stem>/traces/slide_KK.json` with:
 
 - Codex `threadId`

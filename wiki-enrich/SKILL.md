@@ -49,7 +49,7 @@ This contradicts the Karpathy LLM-wiki design (https://gist.github.com/karpathy/
 
 ## Pre-flight
 
-Resolve `$WIKI_ROOT` and `$WIKI_SCRIPT` (canonical chain — see `shared-references/wiki-helper-resolution.md`):
+Resolve `$WIKI_ROOT` and `$WIKI_SCRIPT` (canonical chain — see `../shared-references/wiki-helper-resolution.md`):
 
 ```bash
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || exit 1
@@ -140,7 +140,7 @@ The fetch chain runs **in order** until one returns usable content (>200 chars o
 
 When trying alphaxiv: if WebFetch returns 404 / "Paper not found" / a redirect to the homepage, treat as miss and fall through.
 
-When trying deepxiv: resolve `$DEEPXIV_FETCHER` per `shared-references/integration-contract.md`. If the helper or `deepxiv` CLI is missing, fall through silently.
+When trying deepxiv: resolve `$DEEPXIV_FETCHER` per `../shared-references/integration-contract.md`. If the helper or `deepxiv` CLI is missing, fall through silently.
 
 Save the fetched content as `$SOURCE_TEXT`. Record which source succeeded for the log entry.
 
@@ -171,7 +171,7 @@ Write each TODO section's body following these rules:
 - **No filler.** "This paper presents an approach to..." — don't write that. Start with the noun.
 - **Keep technical terms in English.** vLLM, KV cache, prefill, decode, TTFT, etc. stay verbatim.
 - **Quantitative when possible.** If the abstract has numbers, use them; don't paraphrase as "significant".
-- **Bilingual support.** If the project's `CLAUDE.md` declares a language preference (`language: zh` or `language: bilingual`), match it. Otherwise default to English (or follow `shared-references/output-language.md`).
+- **Bilingual support.** If the project's `CLAUDE.md` declares a language preference (`language: zh` or `language: bilingual`), match it. Otherwise default to English (or follow `../shared-references/output-language.md`).
 
 **Step 2.5 — Edit the file.**
 
@@ -226,8 +226,8 @@ Also rebuild `query_pack.md` once at the end (single `python3 "$WIKI_SCRIPT" reb
 ## Output Protocols
 
 > Follow the shared protocols:
-> - **No `MANIFEST.md` entry.** This skill edits existing scaffolded pages in place rather than generating new artifacts. The audit trail lives in `research-wiki/log.md` (Step 2.6), with provenance per paper. Adding a `wiki-enrich` stage to `shared-references/output-manifest.md` is out of scope for this PR.
-> - **[Output Language Protocol](shared-references/output-language.md)** — respect the project's language setting.
+> - **No `MANIFEST.md` entry.** This skill edits existing scaffolded pages in place rather than generating new artifacts. The audit trail lives in `research-wiki/log.md` (Step 2.6), with provenance per paper. Adding a `wiki-enrich` stage to `../shared-references/output-manifest.md` is out of scope for this PR.
+> - **[Output Language Protocol](../shared-references/output-language.md)** — respect the project's language setting.
 
 ## Key Rules
 

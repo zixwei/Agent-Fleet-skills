@@ -13,7 +13,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Edit, Write, Skill(run-experiment), Sk
 > pending); do **not** wrap it in a second `/loop` / `CronCreate` poll — that
 > duplicates the scheduler on an uncoordinated clock and races the
 > wave-transition logic it was built to prevent. See
-> [`shared-references/external-cadence.md`](shared-references/external-cadence.md)
+> [`../shared-references/external-cadence.md`](../shared-references/external-cadence.md)
 > ("don't duplicate an existing scheduler").
 
 Orchestrate large batches of ML experiments on SSH remote GPU servers with proper state tracking, OOM retry, stale cleanup, and wave transitions.
@@ -48,7 +48,7 @@ All of these are pure engineering friction that can be orchestrated.
 ## Core Concepts
 
 > **Environment contract**: queue jobs assume the target env is already built
-> and validated per `shared-references/compute-env-contract.md` (spec-hash
+> and validated per `../shared-references/compute-env-contract.md` (spec-hash
 > ledger + kernel witness). A wave of jobs dying at import time = the env
 > contract was skipped, not a queue bug; check the provider's
 > `.aris/compute/<provider>.md` ledger before re-queueing.
@@ -105,7 +105,7 @@ stale screen (process gone, screen lingering) → failed_other → stuck
 > should check: if the same failure repeats across jobs, try ONE clean
 > reimplement of the **agent-generated wrapper/attempt script only** — never
 > user/project source (`run_*.py` you didn't write), the manifest, queue state,
-> logs, or results (see `shared-references/external-cadence.md` § *Let a broken
+> logs, or results (see `../shared-references/external-cadence.md` § *Let a broken
 > attempt restart, not just patch*). Reserve the human handoff for
 > contract/environment doubts, not merely broken attempt code.
 

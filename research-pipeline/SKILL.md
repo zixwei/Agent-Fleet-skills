@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, Skil
 
 # Full Research Pipeline: Idea → Experiments → Submission
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -25,7 +25,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, WebSearch, WebFetch, Skil
 > Every such verdict stays on its own skill's internal cadence and terminates in
 > the cross-model jury. A heartbeat may say "keep going," never "good enough."
 > See
-> [`shared-references/external-cadence.md`](shared-references/external-cadence.md)
+> [`../shared-references/external-cadence.md`](../shared-references/external-cadence.md)
 > (overnight-pipeline rule + stall detection & forced structural pivot). At heartbeat
 > startup, touch the run state first each tick and register this run with the watchdog
 > `loop` type (so a silent death surfaces as STALE); unregister on completion. The
@@ -65,7 +65,7 @@ does not establish an empirical claim.
 - **VENUE = (unset)** — Target venue for paper writing; bound only when Stage 5 begins. Options: `ICLR`, `NeurIPS`, `ICML`, `CVPR`, `ACL`, `AAAI`, `ACM`, `IEEE_CONF`, `IEEE_JOURNAL`. No default: a missing venue defers paper writing — it never blocks Stages 1-4 and is never guessed.
 - **RENDER_HTML = true** — When `true` (default), auto-render `NARRATIVE_REPORT.md` to HTML at Stage 4 completion via `/render-html`. Uses `--no-review` (this is an internal handoff doc to `/paper-writing`, not a reviewer-facing final artifact — the upstream Stage 3 auto-review loop already cross-model-reviewed the claims). Set `false` to skip, or pass `— render html: false`. **Non-blocking**: if `/render-html` fails or Codex MCP is unavailable, log the failure and continue — the HTML view is a nice-to-have, not a Stage 4 prerequisite.
 
-- **RESUMABLE = true** — When `true` (default), the pipeline records per-stage state to `.aris/runs/<run_id>.json` so a crashed/interrupted run can resume via `/research-pipeline — resume <run_id>` instead of restarting. Stage status splits `done` (executor finished writing) from `accepted` (the stage's cross-model gate / deterministic verifier passed); resume re-validates any `done`-but-unaccepted stage. See `shared-references/resumable-runs.md`.
+- **RESUMABLE = true** — When `true` (default), the pipeline records per-stage state to `.aris/runs/<run_id>.json` so a crashed/interrupted run can resume via `/research-pipeline — resume <run_id>` instead of restarting. Stage status splits `done` (executor finished writing) from `accepted` (the stage's cross-model gate / deterministic verifier passed); resume re-validates any `done`-but-unaccepted stage. See `../shared-references/resumable-runs.md`.
 
 > 💡 Override via argument, e.g., `/research-pipeline "topic" — AUTO_PROCEED: false, human checkpoint: true, difficulty: nightmare, code review: false, base repo: https://github.com/org/project, auto_write: true, venue: NeurIPS`.
 
@@ -106,7 +106,7 @@ It orchestrates up to four major workflows in sequence. Workflow 3 (paper writin
 
 This pipeline is long and can fail mid-run; it tracks per-stage state via
 `run_state.py` so you can resume instead of restarting (see
-[`shared-references/resumable-runs.md`](shared-references/resumable-runs.md)).
+[`../shared-references/resumable-runs.md`](../shared-references/resumable-runs.md)).
 Skip this whole section if `RESUMABLE = false`.
 
 Resolve the helper via the canonical chain (integration-contract §2):
@@ -149,7 +149,7 @@ is re-validated on the next resume — the acceptance obligation is never skippe
 
 Only when an unattended heartbeat is driving this run (overnight `/loop` /
 `CronCreate`). Skip otherwise. Doctrine + rationale:
-[`shared-references/external-cadence.md`](shared-references/external-cadence.md)
+[`../shared-references/external-cadence.md`](../shared-references/external-cadence.md)
 → "Stall detection & forced structural pivot". This is a Type-A signal — it counts
 findings and changes *direction*, never *judges quality*.
 
@@ -387,9 +387,9 @@ Skip this step if `RENDER_HTML = false`.
 ## Output Protocols
 
 > Follow these shared protocols for all output files:
-> - **[Output Versioning Protocol](shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
-> - **[Output Manifest Protocol](shared-references/output-manifest.md)** — log every output to MANIFEST.md
-> - **[Output Language Protocol](shared-references/output-language.md)** — respect the project's language setting
+> - **[Output Versioning Protocol](../shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
+> - **[Output Manifest Protocol](../shared-references/output-manifest.md)** — maintain `MANIFEST.md` only above the 15-artifact threshold (not "log every output")
+> - **[Output Language Protocol](../shared-references/output-language.md)** — respect the project's language setting
 
 ## Key Rules
 

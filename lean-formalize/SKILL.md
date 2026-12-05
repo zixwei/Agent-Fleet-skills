@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, Agent, Skill, mcp__codex_
 
 # Lean Formalize
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -257,11 +257,11 @@ nor exhaustion of rounds is a proof-completion rule.
 
 ### Host execution and review
 
-Read the local host's [reviewer routing](shared-references/reviewer-routing.md)
+Read the local host's [reviewer routing](../shared-references/reviewer-routing.md)
 for its current model/effort policy and tool contracts. Use the A/B/C mathematical
 packets in this skill; they do not require a paper, publication score, or a new
 review service. For delegated proof work, follow the applicable
-[fan-out convention](shared-references/fan-out-pattern.md), assign stable lemma
+[fan-out convention](../shared-references/fan-out-pattern.md), assign stable lemma
 interfaces, and integrate each result at its real caller.
 
 On Claude Code, use the host's file/shell tools for Lean and `Agent` for useful
@@ -274,7 +274,7 @@ issue. Verify the executor/reviewer families rather than assuming that every
 host running this mainline skill is Claude.
 
 For every A/B/C checkpoint, resolve the selected route through
-[Selectable Reviewers](shared-references/reviewer-backends.md). Honor explicit
+[Selectable Reviewers](../shared-references/reviewer-backends.md). Honor explicit
 family requirements and leave unmet checkpoints pending. Direct Claude, Grok and Gemini
 transports have different file-access and continuation contracts; read
 [review transport notes](references/adversarial-review.md#review-transport-and-source-access)

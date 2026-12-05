@@ -14,7 +14,7 @@ allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit, Skill, Task, mcp__codex__
 > firing the verdict on wall-clock time instead of on artifact change: zero new
 > signal, full token cost. If you want to schedule something, schedule the
 > *external wait that precedes it* (experiments done → then run this once). See
-> [`shared-references/external-cadence.md`](shared-references/external-cadence.md).
+> [`../shared-references/external-cadence.md`](../shared-references/external-cadence.md).
 
 Autonomously iterate: review → implement fixes → re-review, until an independent reviewer gives a policy-approved positive assessment or MAX_ROUNDS is reached.
 
@@ -26,7 +26,7 @@ Autonomously iterate: review → implement fixes → re-review, until an indepen
 - POSITIVE_THRESHOLD: score >= 6/10 **AND** verdict ∈ {"ready", "almost"} — **both** must hold. This matches the operative Phase-E STOP CONDITION exactly; the verdict vocabulary is {"ready", "almost", "not ready"} (a high score with a "not ready" verdict does NOT stop the loop). Earlier wording here used `or` and a stale verdict set ("accept"/"sufficient"/"ready for submission") — that was an internal inconsistency; the `AND` form is authoritative.
 - REVIEW_DOC: `review-stage/AUTO_REVIEW.md` (cumulative log) *(fall back to `./AUTO_REVIEW.md` for legacy projects)*
 - REVIEWER_MODEL = `gpt-6-astra` — Default model for the Codex backend. Must be an OpenAI model (e.g., `gpt-6-astra`, `gpt-6.1-sol`). Manual backend uses a model the user chooses — it must be a recognized model from a different family (OpenAI, Anthropic, Google, DeepSeek, Moonshot/Kimi, Qwen).
-- **REVIEWER_BACKEND** — With no inline or project backend selection, start as `auto`; Step -1 runs exactly one two-call native marker/challenge probe for the first review. A bound Copilot CLI root session uses `copilot-native` (built-in complementary `rubber-duck` subagent); an unbound/non-Copilot host keeps the existing `codex` default. Inline or project selection of `codex`, `antigravity`/`gemini`, `grok`, `claude-code`, `oracle-pro`, `agy`, or `manual` bypasses the probe. Explicit `— reviewer: copilot` retains the compatibility `copilot --agent` drive mode and its later Codex/manual finalizer. The native path gets both actual model IDs from host session events; it never needs `COPILOT_CLI` or caller-provided `--executor-model`. See `shared-references/reviewer-routing.md`.
+- **REVIEWER_BACKEND** — With no inline or project backend selection, start as `auto`; Step -1 runs exactly one two-call native marker/challenge probe for the first review. A bound Copilot CLI root session uses `copilot-native` (built-in complementary `rubber-duck` subagent); an unbound/non-Copilot host keeps the existing `codex` default. Inline or project selection of `codex`, `antigravity`/`gemini`, `grok`, `claude-code`, `oracle-pro`, `agy`, or `manual` bypasses the probe. Explicit `— reviewer: copilot` retains the compatibility `copilot --agent` drive mode and its later Codex/manual finalizer. The native path gets both actual model IDs from host session events; it never needs `COPILOT_CLI` or caller-provided `--executor-model`. See `../shared-references/reviewer-routing.md`.
 - **OUTPUT_DIR = `review-stage/`** — All review-stage outputs go here. Create the directory if it doesn't exist.
 - **HUMAN_CHECKPOINT = false** — When `true`, pause after each round's review (Phase B) and present the score + weaknesses to the user. Wait for user input before proceeding to Phase C. The user can: approve the suggested fixes, provide custom modification instructions, skip specific fixes, or stop the loop early. When `false` (default), the loop runs fully autonomously.
 - **COMPACT = false** — When `true`, (1) read `EXPERIMENT_LOG.md` and `findings.md` instead of parsing full logs on session recovery, (2) append key findings to `findings.md` after each round.
@@ -46,7 +46,7 @@ Autonomously iterate: review → implement fixes → re-review, until an indepen
 Resolve reviewer selection before any review: invocation `— reviewer:` →
 project `.aris/reviewer.json` → host default. Use `reviewer_route.py` with
 `--host claude-code --tier regular` (or actual Copilot host), resolved per
-`integration-contract.md` §2, and [reviewer-backends.md](shared-references/reviewer-backends.md).
+`integration-contract.md` §2, and [reviewer-backends.md](../shared-references/reviewer-backends.md).
 Only the absence of both inline and project backend selection enters the
 automatic host protocol below. Invalid configuration is `REVIEW_UNAVAILABLE`.
 After the host default is determined, resolve any project model/effort against
@@ -108,7 +108,7 @@ When calling the reviewer, branch on REVIEWER_BACKEND:
   only to a positively available opposite-family backend: Anthropic/Google
   executor → Codex; OpenAI executor → manual with a reported non-OpenAI model.
   Otherwise emit `REVIEW_UNAVAILABLE`. Full protocol:
-  `shared-references/reviewer-routing.md`.
+  `../shared-references/reviewer-routing.md`.
 
 **If REVIEWER_BACKEND = `copilot`:**
   **Require `--executor-model`:** if not provided → emit `REVIEW_UNAVAILABLE`.
@@ -138,7 +138,7 @@ When calling the reviewer, branch on REVIEWER_BACKEND:
   If `copilot` CLI is unavailable → `REVIEW_UNAVAILABLE` for that drive round;
   do not silently substitute another transport. A later positive Copilot
   verdict still requires the separately documented Codex/manual finalizer.
-  See `shared-references/reviewer-routing.md` for the full copilot contract.
+  See `../shared-references/reviewer-routing.md` for the full copilot contract.
 
 **If REVIEWER_BACKEND = `codex`:**
   Use `mcp__codex__codex` for new review threads.
@@ -245,9 +245,9 @@ uses its host-event evidence sidecar.
 ## Output Protocols
 
 > Follow these shared protocols for all output files:
-> - **[Output Versioning Protocol](shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
-> - **[Output Manifest Protocol](shared-references/output-manifest.md)** — log every output to MANIFEST.md
-> - **[Output Language Protocol](shared-references/output-language.md)** — respect the project's language setting
+> - **[Output Versioning Protocol](../shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
+> - **[Output Manifest Protocol](../shared-references/output-manifest.md)** — maintain `MANIFEST.md` only above the 15-artifact threshold (not "log every output")
+> - **[Output Language Protocol](../shared-references/output-language.md)** — respect the project's language setting
 
 ## Workflow
 
@@ -382,7 +382,7 @@ If REVIEWER_BACKEND = `copilot`, enforce opposite-family routing from the declar
   - If `copilot` CLI is unavailable → `REVIEW_UNAVAILABLE` (no MCP fallback).
   - If `REVIEWER_DIFFICULTY = nightmare`, skip Copilot (nightmare requires Codex
     exec): emit `REVIEW_UNAVAILABLE`.
-  See `shared-references/reviewer-routing.md`.
+  See `../shared-references/reviewer-routing.md`.
 
 **If REVIEWER_BACKEND ∈ {codex, manual}:** use the backend-specific MCP call per the
 Reviewer Calling Convention above. The prompt text is the same regardless of backend.
@@ -624,7 +624,7 @@ After parsing the assessment, append to the canonical memory artifact at `review
 - **Record the file's SHA-256 hash before each reviewer call** and pass it to `save_trace.sh` via `--memory-hash`. Hash the memory as supplied to the call (pre-call artifact), not the post-append version, so the trace proves which memory was in play for that invocation.
 - **If the score REGRESSES round-to-round**, don't just write a new memory line:
   diff the two rounds' raw `.response.md` files in `.aris/traces/` first and find
-  the exact criterion that flipped (see `shared-references/review-tracing.md`
+  the exact criterion that flipped (see `../shared-references/review-tracing.md`
   § *Debugging With Traces*). The memory file is a summary; the trace is evidence.
 
 #### Phase B.5.1: Stop-Evaluation Gate
@@ -634,7 +634,7 @@ rebuttal is made in Phase B.6, complete it and recompute the gate from the final
 ruling before Phase E. Only Phase E may persist a successful stop/receipt; an
 earlier positive cannot skip a pending rebuttal or nightmare verification.
 
-**STOP CONDITION — branch by `round_backend` (the backend that actually ran this round), never by the forward-looking `REVIEWER_BACKEND`. Use the executable transition table in `review_gate.py`; resolve it through the canonical helper chain in `shared-references/integration-contract.md` §2. Its JSON `decision` and `next_backend` fields are authoritative. If the helper cannot be resolved or executed, emit `REVIEW_UNAVAILABLE`; do not improvise a transition.**
+**STOP CONDITION — branch by `round_backend` (the backend that actually ran this round), never by the forward-looking `REVIEWER_BACKEND`. Use the executable transition table in `review_gate.py`; resolve it through the canonical helper chain in `../shared-references/integration-contract.md` §2. Its JSON `decision` and `next_backend` fields are authoritative. If the helper cannot be resolved or executed, emit `REVIEW_UNAVAILABLE`; do not improvise a transition.**
 
 Invoke the gate once per completed round. Pass model strings only—the helper
 derives families internally and does not accept caller-supplied family labels.
@@ -1028,7 +1028,7 @@ When loop ends (positive assessment or max rounds):
 
 - **Large file handling**: If the Write tool fails due to file size, immediately retry using Bash (`cat << 'EOF' > file`) to write in chunks. Do NOT ask the user for permission — just do it silently.
 
-- **Codex backend:** pin `model: gpt-6-astra` + `config: {"model_reasoning_effort": "xhigh"}` on the first call of every thread. `xhigh` is this loop's **regular tier** per [`reviewer-routing.md`](shared-references/reviewer-routing.md), not the maximum — `ultra` belongs to the one-shot deep-audit skills and is slower and costlier per round. Do not raise this loop's tier; replies inherit the thread's pair, so changing it means a new thread. Follow the capability-fallback chain only for explicit capability errors.
+- **Codex backend:** pin `model: gpt-6-astra` + `config: {"model_reasoning_effort": "xhigh"}` on the first call of every thread. `xhigh` is this loop's **regular tier** per [`reviewer-routing.md`](../shared-references/reviewer-routing.md), not the maximum — `ultra` belongs to the one-shot deep-audit skills and is slower and costlier per round. Do not raise this loop's tier; replies inherit the thread's pair, so changing it means a new thread. Follow the capability-fallback chain only for explicit capability errors.
 - **Native Copilot is an evidence-gated acceptance backend.** It never pins a
   reviewer model: Copilot selects the complementary rubber-duck model, and the
   helper verifies the actual cross-family pair from host events. A native
@@ -1173,7 +1173,7 @@ copilot --agent "$REVIEWER_PROFILE" --model "$REVIEWER_MODEL" \
 
 After each reviewer call (`task(agent_type=rubber-duck)` for `copilot-native`,
 any selected MCP call, or the compatibility `copilot --agent` subprocess),
-save the trace following `shared-references/review-tracing.md` (Policy C —
+save the trace following `../shared-references/review-tracing.md` (Policy C —
 forensic; never silently skip). Native calls MUST pass `--backend
 copilot-native --native-evidence "$NATIVE_EVIDENCE"`; the helper revalidates
 and supplies the response and actual model pair. The sole exception is a native

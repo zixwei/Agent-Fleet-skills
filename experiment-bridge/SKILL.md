@@ -7,7 +7,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, Skill, mcp__codex__codex,
 
 # Workflow 1.5: Experiment Bridge
 
-> **Before each reviewer slot**, follow [Selectable Reviewers](shared-references/reviewer-backends.md):
+> **Before each reviewer slot**, follow [Selectable Reviewers](../shared-references/reviewer-backends.md):
 > resolve invocation → `.aris/reviewer.json` → Claude Code default (Codex MCP)
 > with `reviewer_route.py` through the canonical helper resolver, preserving this
 > slot's tier, fresh contexts, source/image inputs and deterministic gates.
@@ -199,7 +199,7 @@ Wait for completion. Verify:
 - Output format matches expectations
 
 For environment/preparation failures, apply the inherited stop condition in
-[`compute-env-contract.md`](shared-references/compute-env-contract.md) §5
+[`compute-env-contract.md`](../shared-references/compute-env-contract.md) §5
 before the code-repair loop below. Preserve attempts across `/run-experiment`
 calls; missing access, authentication, networking or driver support is not fixed
 by rewriting the training script. The following budget remains for code fixes.
@@ -209,7 +209,7 @@ attempts** on the same failure, then up to **2 clean reimplements** (4 total):
 
 1. **Read the error** — parse traceback, stderr, and log files. (The same
    read-the-primary-artifact discipline applies to surprising REVIEWER verdicts:
-   see `shared-references/review-tracing.md` § *Debugging With Traces*.)
+   see `../shared-references/review-tracing.md` § *Debugging With Traces*.)
 2. **Diagnose** — classify the failure:
    - OOM → reduce batch size or enable gradient checkpointing
    - ImportError → install missing package
@@ -226,7 +226,7 @@ attempts** on the same failure, then up to **2 clean reimplements** (4 total):
    on top of two wrong ones is usually worse than a clean rebuild. Delete ONLY the
    attempt's own code/scaffolding (scripts this phase generated); the plan,
    `EXPERIMENT_TRACKER.md`, user-authored project source, collected data, and results
-   are never deletable (see `shared-references/external-cadence.md` § *Let a broken
+   are never deletable (see `../shared-references/external-cadence.md` § *Let a broken
    attempt restart, not just patch*).
 6. **Budget exhausted (2 patches + 2 reimplements), or two reimplements failed the SAME
    way?** → stop, report the failure with all attempted fixes and error logs. Two clean
@@ -366,9 +366,9 @@ Ready for Workflow 2:
 ## Output Protocols
 
 > Follow these shared protocols for all output files:
-> - **[Output Versioning Protocol](shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
-> - **[Output Manifest Protocol](shared-references/output-manifest.md)** — log every output to MANIFEST.md
-> - **[Output Language Protocol](shared-references/output-language.md)** — respect the project's language setting
+> - **[Output Versioning Protocol](../shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
+> - **[Output Manifest Protocol](../shared-references/output-manifest.md)** — maintain `MANIFEST.md` only above the 15-artifact threshold (not "log every output")
+> - **[Output Language Protocol](../shared-references/output-language.md)** — respect the project's language setting
 
 ## Key Rules
 
