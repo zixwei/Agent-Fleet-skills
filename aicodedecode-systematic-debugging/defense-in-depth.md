@@ -59,7 +59,9 @@ async function gitInit(directory: string) {
     const normalized = normalize(resolve(directory));
     const tmpDir = normalize(resolve(tmpdir()));
 
-    if (!normalized.startsWith(tmpDir)) {
+    // Compare whole path components: a raw startsWith(tmpDir) would also
+    // accept '/tmp2/project' when tmpDir is '/tmp'. (sep is path.sep.)
+    if (normalized !== tmpDir && !normalized.startsWith(tmpDir + sep)) {
       throw new Error(
         `Refusing git init outside temp dir during tests: ${directory}`
       );
@@ -95,13 +97,13 @@ When you find a bug:
 
 ## Example from Session
 
-Bug: Empty `projectDir` caused `git init` in source code
+Bug: Empty `projectDir` made `Session.create()` fail with `ENOENT`
 
 **Data flow:**
 1. Test setup → empty string
 2. `Project.create(name, '')`
 3. `WorkspaceManager.createWorkspace('')`
-4. `git init` runs in `process.cwd()`
+4. `execFile` rejects with `ENOENT` — an empty `cwd` does NOT default to `process.cwd()`, so `git init` never runs
 
 **Four layers added:**
 - Layer 1: `Project.create()` validates not empty/exists/writable
