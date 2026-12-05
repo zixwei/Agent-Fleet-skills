@@ -24,7 +24,7 @@ allowed-tools: Bash(*), Read, Write, Edit, Grep, Glob, mcp__codex__codex, mcp__a
 > attack changes only when the *paper* changes). Schedule the *external wait
 > that precedes it* — draft stable → then run this **once** before submission.
 > See
-> [`shared-references/external-cadence.md`](../shared-references/external-cadence.md).
+> [`../shared-references/external-cadence.md`](../shared-references/external-cadence.md).
 
 Stress-test the headline claims of a paper against the strongest possible rejection argument: **$ARGUMENTS**
 
@@ -62,7 +62,7 @@ This skill is most valuable for **theory papers** with ≥5 theorem-class enviro
 
 ## Constants
 
-- **REVIEWER_MODEL** = `gpt-6-astra` (default; `gpt-6.1-sol` is the first model capability fallback per `shared-references/reviewer-routing.md`, `gpt-5.4` only as an explicit legacy override).  Reviewer reasoning effort = `ultra` for the attack / defense / adjudication threads (deep-audit tier; capability fallback per `shared-references/reviewer-routing.md`, never below `xhigh`).  Beast-mode axis probes stay at `xhigh`.
+- **REVIEWER_MODEL** = `gpt-6-astra` (default; `gpt-6.1-sol` is the first model capability fallback per `../shared-references/reviewer-routing.md`, `gpt-5.4` only as an explicit legacy override).  Reviewer reasoning effort = `ultra` for the attack / defense / adjudication threads (deep-audit tier; capability fallback per `../shared-references/reviewer-routing.md`, never below `xhigh`).  Beast-mode axis probes stay at `xhigh`.
 - **CONTEXT_POLICY** = `fresh` (REVIEWER_BIAS_GUARD).  Each thread is a fresh `mcp__codex__codex` call.  **Never** use `mcp__codex__codex-reply`.  No prior review summary, fix list, or executor explanation enters either prompt.
 - **ATTACK_LENGTH** = approximately 200 words (do not exceed 250).  Single coherent argument, not a list.
 - **DEFENSE_DECOMPOSITION** = 3-7 atomic rejection points extracted from the attack memo.  Each gets its own classification.
@@ -159,7 +159,7 @@ Save the returned `threadId` for the trace; do NOT pass it to Thread 2.  Save th
 
 **Default OFF.** The deliverable of this skill *is* a verdict — the single
 strongest rejection paragraph — and
-[`shared-references/fan-out-pattern.md`](../shared-references/fan-out-pattern.md)
+[`../shared-references/fan-out-pattern.md`](../shared-references/fan-out-pattern.md)
 is explicit: **do not fan out the verdict; fan out only the evidence that
 feeds it.** The default single-commitment attack (Step 2) is deliberate —
 forcing one paragraph produces sharper feedback than a balanced list (see *Why
@@ -316,7 +316,7 @@ writing-level, queue for next /auto-paper-improvement-loop round.
 ```
 
 Compose the machine-readable `<paper-dir>/KILL_ARGUMENT.json` per the
-ARIS Audit Artifact Schema (`shared-references/assurance-contract.md`):
+ARIS Audit Artifact Schema (`../shared-references/assurance-contract.md`):
 
 ```json
 {
@@ -445,7 +445,7 @@ To the user:
 
 ## Review Tracing
 
-After each `mcp__codex__codex` reviewer call, save the trace following `shared-references/review-tracing.md` (Policy C — forensic; never silently skip).  Use `save_trace.sh` (resolved per the chain in `shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/kill-argument/<date>_run<NN>/`.  Both threads' raw responses should be preserved.
+After each `mcp__codex__codex` reviewer call, save the trace following `../shared-references/review-tracing.md` (Policy C — forensic; never silently skip).  Use `save_trace.sh` (resolved per the chain in `../shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/kill-argument/<date>_run<NN>/`.  Both threads' raw responses should be preserved.
 
 ## Notes
 

@@ -23,7 +23,7 @@ Periodically read WandB metrics during training to catch problems early. Do not 
 > ⏱ This skill is **correctly** cron-wired (see below): it polls
 > machine-checkable training health (NaN / divergence / idle GPU) — the additive
 > external-wait shape in
-> [`shared-references/external-cadence.md`](../shared-references/external-cadence.md).
+> [`../shared-references/external-cadence.md`](../shared-references/external-cadence.md).
 > The occasional Codex call for an ambiguous metric is a **one-shot** check per
 > tick, not a multi-round verdict loop, so it stays additive — it never grows
 > into a wrapped verdict skill.

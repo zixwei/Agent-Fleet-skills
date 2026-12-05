@@ -391,7 +391,7 @@ Bundle contents:
     **OVERALL SCORE** (1-10): Weighted toward Problem Fidelity, Method Specificity, Contribution Quality, and Frontier Leverage.
     Use this weighting: Problem Fidelity 15%, Method Specificity 25%, Contribution Quality 25%, Frontier Leverage 15%, Feasibility 10%, Validation Focus 5%, Venue Readiness 5%.
     (This weighted-axis rubric is the repo's working precedent for
-    `shared-references/taste-calibration.md`; if curated known-good/known-bad
+    `../shared-references/taste-calibration.md`; if curated known-good/known-bad
     past proposals are available — e.g. from research-wiki's accepted/rejected
     idea history — score 3 of each on these axes FIRST to anchor the scale, and
     name in the review which anchor the proposal sits closest to.)
@@ -736,7 +736,7 @@ Suggested next step: /experiment-plan
 
 > Follow these shared protocols for all output files:
 > - **[Output Versioning Protocol](../shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
-> - **[Output Manifest Protocol](../shared-references/output-manifest.md)** — log every output to MANIFEST.md
+> - **[Output Manifest Protocol](../shared-references/output-manifest.md)** — maintain `MANIFEST.md` only above the 15-artifact threshold (not "log every output")
 > - **[Output Language Protocol](../shared-references/output-language.md)** — respect the project's language setting
 
 ## Key Rules

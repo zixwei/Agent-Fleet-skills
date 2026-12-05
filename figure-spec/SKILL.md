@@ -57,7 +57,7 @@ unchanged.
 Resolve `$FIGURE_RENDERER` with the hybrid chain (layer 0 prefers the
 self-contained location for the owning SKILL; layers 1-4 are the
 shared-runtime chain documented in
-[`shared-references/integration-contract.md`](../shared-references/integration-contract.md) §2,
+[`../shared-references/integration-contract.md`](../shared-references/integration-contract.md) §2,
 Policy A — skill-local gate):
 
 ```bash
@@ -272,4 +272,4 @@ Three-stage horizontal cascade with inputs feeding in from top, outputs exiting 
 
 ## Review Tracing
 
-After each `mcp__codex__codex` or `mcp__codex__codex-reply` reviewer call, save the trace following `shared-references/review-tracing.md` (Policy C — forensic; never silently skip). Use `save_trace.sh` (resolved per the chain in `shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).
+After each `mcp__codex__codex` or `mcp__codex__codex-reply` reviewer call, save the trace following `../shared-references/review-tracing.md` (Policy C — forensic; never silently skip). Use `save_trace.sh` (resolved per the chain in `../shared-references/integration-contract.md` §2) or write files directly to `.aris/traces/<skill>/<date>_run<NN>/`. Respect the `--- trace:` parameter (default: `full`).

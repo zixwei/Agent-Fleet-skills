@@ -309,7 +309,7 @@ phase; enables compact-recovery resume.
 
 ## Review tracing
 
-Save every codex reviewer call's trace per `shared-references/review-tracing.md` to
+Save every codex reviewer call's trace per `../shared-references/review-tracing.md` to
 `.aris/traces/paper-poster-html/<date>_run<NN>/` (audit + final threads, raw responses).
 
 ## Output contract

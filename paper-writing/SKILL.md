@@ -139,13 +139,13 @@ echo "<resolved-level>" > paper/.aris/assurance.txt   # draft or submission
   sub-audit must emit its JSON artifact (PASS / WARN / FAIL / NOT_APPLICABLE /
   BLOCKED / ERROR) — never silent-skip. Phase 6 runs
   `verify_paper_audits.sh` (canonical name; resolved per
-  [`shared-references/integration-contract.md`](../shared-references/integration-contract.md) §2);
+  [`../shared-references/integration-contract.md`](../shared-references/integration-contract.md) §2);
   a non-zero exit blocks the Final Report.
 
 **Escape hatch:** a user wanting the old "beast = depth-only, no audit gate"
 can pass `— effort: beast, assurance: draft` explicitly. Legal but
 discouraged for actual submissions. See
-`shared-references/assurance-contract.md` for the full contract.
+`../shared-references/assurance-contract.md` for the full contract.
 
 **Announce the resolved level in-line before Phase 1:**
 
@@ -755,7 +755,7 @@ skipping audits while claiming to have run them.
 
 Each sub-audit runs in a **fresh Codex thread** (never `codex-reply`,
 never pass prior audit output as context — this preserves reviewer
-independence per `shared-references/reviewer-independence.md`).
+independence per `../shared-references/reviewer-independence.md`).
 
 Each sub-audit **always** emits its JSON artifact, even when the content
 detector is negative. A detector-negative run emits verdict
@@ -777,7 +777,7 @@ Order:
 #### Running the verifier
 
 Resolve `$AUDIT_VERIFIER` via the canonical strict-safe chain (see
-[`shared-references/integration-contract.md`](../shared-references/integration-contract.md)
+[`../shared-references/integration-contract.md`](../shared-references/integration-contract.md)
 §2, Policy A — gate). Under `assurance: submission` the verifier is
 load-bearing: if the helper is unresolved the SKILL aborts the Final
 Report rather than producing an unverified `submission-ready` claim.
@@ -904,7 +904,7 @@ or directly if `assurance=draft`)
 
 > Follow these shared protocols for all output files:
 > - **[Output Versioning Protocol](../shared-references/output-versioning.md)** — write timestamped file first, then copy to fixed name
-> - **[Output Manifest Protocol](../shared-references/output-manifest.md)** — log every output to MANIFEST.md
+> - **[Output Manifest Protocol](../shared-references/output-manifest.md)** — maintain `MANIFEST.md` only above the 15-artifact threshold (not "log every output")
 > - **[Output Language Protocol](../shared-references/output-language.md)** — note: paper-writing always outputs English LaTeX for venue submission
 
 ## Key Rules

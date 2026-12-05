@@ -298,7 +298,7 @@ then end the turn.
   tried — enforced direction diversity; when an overnight heartbeat drives the run,
   record each chosen direction via `iteration_log.py note ... --direction "<frame>"`
   so later ticks can reject near-duplicates (see
-  [`shared-references/external-cadence.md`](../shared-references/external-cadence.md) →
+  [`../shared-references/external-cadence.md`](../shared-references/external-cadence.md) →
   Stall detection & forced structural pivot). Repeat until the user selects at least 1 idea.
 - **User wants to adjust scope** → go back to Phase 1 with refined direction.
 
