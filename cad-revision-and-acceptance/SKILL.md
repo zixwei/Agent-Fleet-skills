@@ -1,0 +1,40 @@
+---
+name: cad-revision-and-acceptance
+description: Use when revising existing DXF/DWG drawings, relocating dimension/leader grips (`cad_grip_edit`), ingesting review-center Redline PDFs (`cad_redline_closeout`) to auto-revise and publish closeout reply sheets, running conditional batch edits (`modify_where`), or verifying light vs formal DWG / `.ctb` opensource dual-engine vector PDF delivery acceptance (存量图纸精改、红线批注 PDF 自动销项与分级验收：框选口语空间极值扩孔、动态块单实例物化、标注夹点微调、红线云线 PDF 配准生成审查台账自动改图销项、以及原生 DWG 或无 AutoCAD 环境 `.ctb` 开源双引擎矢量 PDF 正式交付验收). Do not use for drafting brand-new drawings from scratch without an existing CAD baseline.
+---
+
+# CAD Surgical Revision & Tiered Acceptance
+
+Edit existing authoritative CAD drawings locally with zero collateral entity mutations,
+verifiable checkpoints, and hash-bound acceptance reports.
+
+## Workflow
+
+1. **Inventory, DWG Auto-Conversion & Checkpoint**:
+   - Supports both `.dxf` and binary `.dwg` (`AC1015`–`AC1032`) drawings: Studio (`/studio`) and `/api/v1/uploads` automatically convert `.dwg ↔ .dxf` via trusted AutoCAD/ZWCAD/GstarCAD, ODA File Converter, or portable **LibreDWG** (1-click setup inside Studio or via `cad-skill setup-dwg`).
+   - Run `cad-skill inventory <file.dxf> --json` (or MCP `cad_inventory_dxf`) to inspect entity handles, layers, `$INSUNITS`, and baseline SHA-256.
+   - For an external reference or a block repeated across layouts, use `drawing_structure` in the inventory to locate its definition, placements and viewport settings. If the local reference DXF is available, make a separate [external reference preview](../../references/revision-tools.md#external-references-and-paper-layouts) before choosing a revision target.
+   - Create a pre-edit snapshot via `cad-skill checkpoint create --dxf <file.dxf>` (automatic in `cad_apply_revision_ir`). Roll back anytime with `cad-skill checkpoint rollback --id <cp_id>`.
+   - If the user has AutoCAD / ZWCAD / GstarCAD open (or a watched DXF), inspect or screenshot the active session via `cad-skill live-session --snapshot` or `cad_list_drivers(include_live_session=True, capture_live_screenshot=True)`.
+2. **Apply Scoped or Batch Revisions**:
+   - **Single/Multi-Feature IR (`cad_apply_revision_ir`)**: Use `add_circle_hole`, `add_bolt_circle`, `chamfer_corner`, `fillet_corner`, `mirror_entities`, or **`modify_where`** (batch filter by `dxftype`, `layer`, `color`, `diameter_eq/min/max`, `text_regex`, `within_box` -> batch update layer/color/linetype/diameter/text or delete).
+   - **Natural-Language Marquee & Spatial Superlative Edit (`cad_revise_by_nl`)**: Pass `region_box` / `candidate_handles` + prompt (supports spatial/size superlatives like `"最左边的孔扩大 4mm"`, `"最小的圆"`, and single-instance Dynamic Block `*U...` materialization).
+   - **Annotation Grip Micro-Relocation (`cad_grip_edit`)**: Relocate a `DIMENSION`, `LEADER`, `TEXT`, or `MTEXT` handle to `[x, y]` while preserving exact nominal measurement and zero untouched-entity drift.
+   - **Redline PDF Automated Closeout (`cad_redline_closeout` / `cad-skill redline-closeout`)**: Extract `/Annots` or red vector clouds/boxes + Chinese callout text from a review PDF, register to DXF modelspace coordinates, build a hash-locked `CommentLedger`, apply surgical edits, and output `redline-closeout-reply.pdf`.
+   - **Policy Guardrails**: Launch read-only inspection sessions with `--read-only` (`CAD_MCP_READ_ONLY=1`), `--domain revision`, or `--allow-tool` allowlists.
+3. **Verify Scope & Acceptance (`cad-skill acceptance` / MCP `cad_run_acceptance`)**:
+   - Run `tier="light"` for daily revisions (`artifact_hash_freshness`, `geometry_and_dimension_truth`, `modification_scope_untouched`, `cross_drawing_set_consistency`, `comment_ledger_verification`, `dimension_provenance_and_assumptions`).
+   - Run `tier="delivery"` for formal sign-off via native AutoCAD/ZWCAD/GstarCAD OR `--driver opensource` (pure-server `.ctb` plot-style dual-engine vector PDF + LibreDWG/ODA round-trip closed-loop on Linux/macOS/headless servers; `--no-native` without evidence honestly returns `pending_confirmation`).
+
+## Scope & Negative Trigger Boundaries (`Do not use for...`)
+
+- **Do not use for**: Generating brand-new 2D/3D mechanical parts from scratch (`cad-2d-planner` / `cad-2d-geometry` / `cad-operations`), or synthesizing new domain suites from scratch (`cad-civil-bridge-road`, `cad-hvac-heating`, `cad-electrical-sld`, `cad-environmental-water`).
+
+## References
+
+> Flat install (`.agents/skills/` or `~/.agents/skills/`): run `python scripts/sync_agent_skills.py --dest .agents/skills` (or `--global`) so `../../references/` links rewrite to `../cad-operations/references/...`, or read packaged copies under `cad_skill_core/web_assets/docs_bundle/`.
+
+- [Mechanical Revision Design](../../references/mechanical-revision-design.md)
+- [Revision Tools & Operations](../../references/revision-tools.md)
+- [Comment Ledger](../../references/comment-ledger.md)
+- [Unified Acceptance & Formal Delivery](../../references/unified-acceptance-and-delivery.md)
